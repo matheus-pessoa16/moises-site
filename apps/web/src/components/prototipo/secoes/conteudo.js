@@ -7,13 +7,15 @@ const ARQUIVOS = import.meta.glob('@/assets/inicio/*.webp', {
 })
 const arquivo = (nome) => ARQUIVOS[`/src/assets/inicio/${nome}.webp`]
 
-// larguras exportadas e proporção de cada foto
-export const foto = (nome, larguras, altura, alt) => ({
+// larguras exportadas e proporção de cada foto; `naGaleria` é o id da mesma foto em data/albums.js
+export const foto = (nome, larguras, altura, alt, naGaleria) => ({
   src: arquivo(`${nome}-${larguras[0]}`),
   srcSet: larguras.map((l) => `${arquivo(`${nome}-${l}`)} ${l}w`).join(', '),
   width: larguras[0],
   height: altura,
   alt,
+  naGaleria,
+  leve: arquivo(`${nome}-${larguras.at(-1)}`),
 })
 
 // As 8 cores do símbolo. `braco` é o braço do desenho e `cor`, a cor dele.
@@ -24,8 +26,8 @@ export const FRENTES = [
     frase: 'A primeira coisa que o cliente vê, de dia e de noite',
     itens: ['Fachada em ACM', 'Toldo com a sua marca', 'Projeto sob medida', 'Instalação'],
     fotos: [
-      foto('fachada-chico', [1100, 640], 1445, 'Fachada vermelha da conveniência Seu Chico, iluminada à noite'),
-      foto('fachada-soberana', [1280, 720], 720, 'Panificadora Soberana com testeira e toldos personalizados'),
+      foto('fachada-chico', [1100, 640], 1445, 'Fachada vermelha da conveniência Seu Chico, iluminada à noite', 'fachadas_02'),
+      foto('fachada-soberana', [1280, 720], 720, 'Panificadora Soberana com testeira e toldos personalizados', 'toldos_02'),
     ],
   },
   {
@@ -42,8 +44,8 @@ export const FRENTES = [
     frase: 'Do cartão à pulseira do evento',
     itens: ['Impressos', 'Crachás', 'Pulseiras numeradas', 'Material corporativo'],
     fotos: [
-      foto('grafica-leque', [1100, 640], 1467, 'Leques impressos da Moisés Nunes na mão'),
-      foto('grafica-pulseira', [960, 640], 1280, 'Folhas de pulseiras cor-de-rosa numeradas'),
+      foto('grafica-leque', [1100, 640], 1467, 'Leques impressos da Moisés Nunes na mão', 'grafica-rapida_01'),
+      foto('grafica-pulseira', [960, 640], 1280, 'Folhas de pulseiras cor-de-rosa numeradas', 'grafica-rapida_03'),
     ],
   },
   {
@@ -51,8 +53,8 @@ export const FRENTES = [
     frase: 'A sua marca na mesa, na bolsa e na mão do cliente',
     itens: ['Agendas', 'Canecas', 'Eco bags', 'Calendários, blocos e necessaires'],
     fotos: [
-      foto('brinde-arena', [960, 640], 1280, 'Agenda da Arena Sport Beer com acabamento holográfico'),
-      foto('brinde-ecobag', [960, 640], 1280, 'Eco bag de algodão cru com estampa da Unibrisa'),
+      foto('brinde-arena', [960, 640], 1280, 'Agenda da Arena Sport Beer com acabamento holográfico', 'brindes_05'),
+      foto('brinde-ecobag', [960, 640], 1280, 'Eco bag de algodão cru com estampa da Unibrisa', 'brindes_06'),
     ],
   },
   {
@@ -60,8 +62,8 @@ export const FRENTES = [
     frase: 'A equipe, o bloco e a escola com a mesma cara',
     itens: ['Uniforme de empresa', 'Abadá', 'Camisa de evento', 'Bordado e estampa'],
     fotos: [
-      foto('farda-polo', [1100, 640], 1467, 'Camisa polo laranja bordada do Universidade Colégio e Curso'),
-      foto('farda-bloco', [1100, 640], 1467, 'Abadás azuis do Bloco Só Computa'),
+      foto('farda-polo', [1100, 640], 1467, 'Camisa polo laranja bordada do Universidade Colégio e Curso', 'fardamentos_01'),
+      foto('farda-bloco', [1100, 640], 1467, 'Abadás azuis do Bloco Só Computa', 'fardamentos_03'),
     ],
   },
   {
@@ -78,8 +80,8 @@ export const FRENTES = [
     frase: 'Peças que não existem na prateleira de ninguém',
     itens: ['Troféus e medalhas', 'Maquetes e mascotes', 'Corte em acrílico e MDF', 'Caixas e placas'],
     fotos: [
-      foto('lab-maquete', [1100, 640], 1467, 'Maquete dourada de um casarão ao lado de um obelisco, em impressão 3D'),
-      foto('lab-caixa', [960, 640], 1280, 'Caixa de MDF branco com encaixes cortados a laser'),
+      foto('lab-maquete', [1100, 640], 1467, 'Maquete dourada de um casarão ao lado de um obelisco, em impressão 3D', 'impressao-3d_01'),
+      foto('lab-caixa', [960, 640], 1280, 'Caixa de MDF branco com encaixes cortados a laser', 'corte-laser_02'),
     ],
   },
   {
@@ -87,8 +89,8 @@ export const FRENTES = [
     frase: 'Carro, parede e vitrine trabalhando para a marca',
     itens: ['Frotas de empresa', 'Veículos públicos', 'Consultórios e lojas', 'Vitrines'],
     fotos: [
-      foto('adesivo-ambulancia', [1280, 720], 958, 'Ambulância de Francisco Dantas adesivada em verde e azul'),
-      foto('adesivo-consultorio', [1600, 800], 720, 'Consultório de dentista com parede adesivada'),
+      foto('adesivo-ambulancia', [1280, 720], 958, 'Ambulância de Francisco Dantas adesivada em verde e azul', 'frotas_01'),
+      foto('adesivo-consultorio', [1600, 800], 720, 'Consultório de dentista com parede adesivada', 'adesivacao_01'),
     ],
   },
 ]

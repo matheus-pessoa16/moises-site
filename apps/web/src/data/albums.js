@@ -8,6 +8,7 @@ const foto = (nome, title, width, height, menor) => ({
   type: 'image',
   title,
   url: arquivo(nome),
+  leve: arquivo(`${nome}-p`),
   srcSet: `${arquivo(`${nome}-p`)} ${menor}w, ${arquivo(nome)} ${width}w`,
   width,
   height,

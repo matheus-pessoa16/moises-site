@@ -1,10 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { Helmet } from 'react-helmet'
 import { Link, useSearchParams } from 'react-router-dom'
 import { gsap } from 'gsap'
 import Moldura from '@/components/site/Moldura'
 import AlbumCard from '@/components/AlbumCard'
-import AlbumModal from '@/components/AlbumModal'
+import useVisor from '@/components/site/Visor'
 import { FRENTES } from '@/components/prototipo/secoes/conteudo'
 import { CATEGORIAS_ANTIGAS, albums } from '@/data/albums'
 
@@ -15,7 +15,7 @@ const TOTAL = albums.reduce((s, a) => s + a.media.filter((m) => m.type === 'imag
 // toma a cor e mostra todas as fotos daquela frente.
 export default function GaleriaPage() {
   const [busca, setBusca] = useSearchParams()
-  const [visor, setVisor] = useState(null)
+  const [abrir, visor] = useVisor()
   const parede = useRef(null)
   const pedida = busca.get('category')
   const frente = FRENTES.find((f) => f.id === (CATEGORIAS_ANTIGAS[pedida] || pedida))
@@ -75,7 +75,7 @@ export default function GaleriaPage() {
             {albums.map((a) => (
               <AlbumCard
                 key={a.id} foto={a.media[a.capa || 0]} titulo={a.title} detalhe={quantas(a.media.filter((m) => m.type === 'image').length)}
-                aoAbrir={() => setVisor({ titulo: a.title, midias: a.media })}
+                aoAbrir={(ev, quadro) => abrir(ev, a.media, a.capa || 0, quadro)}
               />
             ))}
           </div>
@@ -87,7 +87,7 @@ export default function GaleriaPage() {
               {a.media.map((m) => (
                 <AlbumCard
                   key={m.id} foto={m} titulo={m.title}
-                  aoAbrir={() => setVisor({ titulo: a.title, midias: a.media, inicio: a.media.indexOf(m) })}
+                  aoAbrir={(ev, quadro) => abrir(ev, a.media, a.media.indexOf(m), quadro)}
                 />
               ))}
             </div>
@@ -100,7 +100,7 @@ export default function GaleriaPage() {
         </div>
       </section>
 
-      <AlbumModal visor={visor} aoFechar={() => setVisor(null)} />
+      {visor}
     </Moldura>
   )
 }

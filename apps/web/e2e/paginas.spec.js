@@ -51,3 +51,28 @@ test('os endereços antigos da galeria continuam valendo', async ({ page }) => {
   await page.goto('/galeria?category=toldo', { waitUntil: 'domcontentloaded' })
   await expect(page.locator('h1')).toHaveText('Fachadas')
 })
+
+test('em Serviços, a foto abre em tela cheia sem texto e volta para o mesmo lugar', async ({ page }) => {
+  await page.goto('/servicos#brindes', { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('#brindes')).toBeInViewport()
+  const antes = await page.evaluate(() => window.scrollY)
+  await page.getByRole('button', { name: 'Ver em tela cheia: Agenda da Arena' }).click()
+  const visor = page.getByRole('dialog')
+  // as duas da página e o resto da galeria, sem repetir
+  await expect(visor).toContainText('1 de 10')
+  const visivel = await visor.evaluate((d) => [...d.querySelectorAll('p, h2, span, a')].filter((e) => e.getBoundingClientRect().width > 2 && e.textContent.trim()).length)
+  expect(visivel).toBe(0)
+  await visor.getByRole('button', { name: 'Ampliar a foto' }).click()
+  await expect(visor.getByRole('button', { name: 'Ampliar a foto' })).toHaveAttribute('aria-pressed', 'true')
+  await page.keyboard.press('Escape')
+  await expect(visor).toBeHidden()
+  expect(await page.evaluate(() => window.scrollY)).toBe(antes)
+})
+
+test('nas festas, o botão abre a foto da festa em tela cheia', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  const botao = page.getByRole('button', { name: 'Ver a foto em tela cheia' })
+  await botao.scrollIntoViewIfNeeded()
+  await botao.click()
+  await expect(page.getByRole('dialog')).toContainText('1 de 4')
+})

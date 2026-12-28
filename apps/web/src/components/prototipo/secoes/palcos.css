@@ -79,9 +79,12 @@
   /* folga para o canto da foto inclinada não encostar no nome */
   margin-top: 2rem;
 }
-.fr-foto { flex-basis: 0; min-width: 0; rotate: -2.5deg; box-shadow: 0 1.25rem 2.5rem rgb(0 0 0 / 0.32); }
+.fr-foto { position: relative; flex-basis: 0; min-width: 0; rotate: -2.5deg; box-shadow: 0 1.25rem 2.5rem rgb(0 0 0 / 0.32); }
 .fr-foto + .fr-foto { margin-left: -1.5rem; translate: 0 1.75rem; rotate: 2deg; }
 .fr-foto img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+
+/* à esquerda, porque a foto da frente cobre a beira direita da de trás */
+.fr-foto .vs-abrir span { right: auto; left: 0.75rem; top: 0.75rem; }
 
 /* ---------- As festas ---------- */
 .ab section.ev { scroll-margin-top: 0; }
@@ -99,7 +102,7 @@
   overflow: hidden;
   font-weight: 500;
 }
-.ev-fotos { position: absolute; inset: 0; z-index: -1; }
+.ev-fotos { position: absolute; inset: 0; z-index: -1; cursor: zoom-in; }
 .ev-foto { position: absolute; inset: 0; overflow: hidden; background: #010824; }
 .ev-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--corte, 50%) 50%; }
 .ev-em-pe img { left: auto; right: 6vw; width: min(60vw, 84svh); mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); }
@@ -137,6 +140,8 @@
 .ev-minis button { display: block; width: 4.25rem; height: 3.25rem; overflow: hidden; border: 2px solid rgb(255 255 255 / 0.55); border-radius: 6px; cursor: pointer; transition: border-color 200ms; }
 .ev-minis button:hover { border-color: #fff; }
 .ev-minis button[aria-pressed='true'] { border-color: #fff; outline: 2px solid #fff; }
+.ev-minis .ev-inteira { display: grid; place-items: center; border-color: #fff; background: #fff; color: var(--marinho); }
+.ev-minis .ev-inteira:hover { background: var(--gelo); }
 .ev-minis img { width: 100%; height: 100%; object-fit: cover; }
 .ev-quero {
   display: inline-flex;
@@ -413,6 +418,8 @@
   /* a foto vem antes do texto: é ela que mostra o serviço */
   .fr-fotos { --alto: min(58vw, 26rem); min-height: 0; order: 1; justify-self: center; margin-top: 1.25rem; }
   .fr-foto + .fr-foto { margin-left: -0.75rem; translate: 0 1rem; }
+  .fr-foto .vs-abrir span { top: auto; bottom: 0.375rem; left: 0.375rem; width: 32px; height: 32px; }
+  .fr-foto .vs-abrir svg { width: 16px; height: 16px; }
   .fr-texto { order: 2; padding-top: 2.5rem; }
   .fr-texto p { font-size: 1.25rem; }
   .fr-pedir { justify-self: stretch; }

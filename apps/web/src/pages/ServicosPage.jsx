@@ -5,6 +5,8 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Moldura from '@/components/site/Moldura'
 import { irPara } from '@/components/site/irPara'
+import useVisor, { BotaoFoto } from '@/components/site/Visor'
+import { midiasDaFrente } from '@/components/site/midias'
 import Foto from '@/components/prototipo/secoes/Foto'
 import useParada from '@/components/prototipo/secoes/useParada'
 import { FRENTES } from '@/components/prototipo/secoes/conteudo'
@@ -19,6 +21,7 @@ const fotosDe = (f) => (f.id === 'adesivacao' ? f.fotos : f.fotos.slice(0, 1))
 export default function ServicosPage() {
   const folhas = useRef(null)
   const parada = useParada()
+  const [abrir, visor] = useVisor()
 
   useEffect(() => {
     if (parada) return undefined
@@ -36,6 +39,7 @@ export default function ServicosPage() {
 
   // pelo teclado, a folha coberta pela seguinte volta para a frente
   const descobrir = (ev) => {
+    if ('voltando' in ev.target.dataset || !ev.target.matches(':focus-visible')) return
     const marca = ev.currentTarget.previousElementSibling
     const proxima = ev.currentTarget.nextElementSibling
     if (proxima && proxima.getBoundingClientRect().top < ev.target.getBoundingClientRect().bottom) marca.scrollIntoView({ behavior: 'instant' })
@@ -86,12 +90,18 @@ export default function ServicosPage() {
                 </div>
               </div>
               <div className="sv-fotos">
-                {fotosDe(f).map((x) => <div key={x.src}><Foto foto={x} sizes="(max-width: 767px) 100vw, 44vw" /></div>)}
+                {fotosDe(f).map((x, n) => (
+                  <div key={x.src}>
+                    <Foto foto={x} sizes="(max-width: 767px) 100vw, 44vw" />
+                    <BotaoFoto alt={x.alt} onClick={(ev) => abrir(ev, midiasDaFrente(f), n, ev.currentTarget)} />
+                  </div>
+                ))}
               </div>
             </section>
           </React.Fragment>
         ))}
       </div>
+      {visor}
     </Moldura>
   )
 }

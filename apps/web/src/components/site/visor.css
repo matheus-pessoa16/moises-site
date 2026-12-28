@@ -1,0 +1,88 @@
+/* A foto em tela cheia, sem texto, e o botão que cobre as fotos que abrem nela. */
+.vs { position: fixed; inset: 0; z-index: 50; background: #000; animation: vs-acender 300ms ease-out; }
+.vs:focus { outline: none; }
+.vs[data-state='closed'] { animation: vs-apagar 200ms ease-in forwards; }
+@keyframes vs-acender { from { background: transparent; } }
+@keyframes vs-apagar { to { opacity: 0; } }
+
+.vs-tela,
+.vs-janela { position: absolute; inset: 0; overflow: hidden; }
+.vs-fila { display: flex; height: 100%; }
+.vs-slide { position: relative; flex: 0 0 100%; min-width: 0; height: 100%; }
+.vs-foto { width: 100%; height: 100%; cursor: zoom-in; touch-action: pinch-zoom; }
+.vs-ampliada .vs-foto { cursor: zoom-out; touch-action: none; }
+.vs-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: center / contain no-repeat;
+  color: transparent;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.vs-tecla {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #fff;
+  color: #01154a;
+  cursor: pointer;
+  animation: vs-tecla 300ms 250ms ease-out backwards;
+}
+@keyframes vs-tecla { from { opacity: 0; } }
+.vs-tecla:hover { background: #d9e3ff; }
+.ab .vs-tecla:focus-visible { outline: 3px solid #00bfee; outline-offset: 3px; }
+.vs-fechar { top: 1.25rem; right: 1.25rem; }
+.vs-lupa { top: 1.25rem; right: calc(1.25rem + 52px + 0.75rem); }
+.vs-antes,
+.vs-depois { top: calc(50% - 26px); }
+.vs-antes { left: 1.25rem; }
+.vs-depois { right: 1.25rem; }
+
+/* ampliada, a foto fica livre; as setas do teclado passam a correr por ela */
+.vs-ampliada .vs-antes,
+.vs-ampliada .vs-depois { visibility: hidden; }
+
+.vs-video { display: grid; align-content: center; justify-items: center; gap: 1rem; height: 100%; padding: 0 6rem; }
+.vs-video iframe { width: min(100%, 60rem, 130svh); aspect-ratio: 16 / 9; border: 0; background: #000; }
+.vs-video a { text-decoration: underline; text-underline-offset: 0.3em; }
+
+.vs-abrir { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; cursor: zoom-in; }
+.vs-abrir span {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  color: #01154a;
+}
+@media (hover: hover) {
+  .vs-abrir:hover span { background: #01154a; color: #fff; }
+}
+.ab .vs-abrir:focus-visible { outline: 4px solid #fff; outline-offset: -8px; }
+
+/* em pé, os botões descem para perto do polegar */
+@media (max-width: 767.98px), (max-aspect-ratio: 9/10) {
+  .vs-fechar { top: 0.75rem; right: 0.75rem; }
+  .vs-lupa,
+  .vs-antes,
+  .vs-depois { top: auto; bottom: calc(1.25rem + env(safe-area-inset-bottom)); }
+  .vs-lupa { right: auto; left: calc(50% - 26px); }
+  .vs-video { padding: 0; }
+  .vs-abrir span { top: 0.75rem; right: 0.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vs,
+  .vs[data-state='closed'],
+  .vs-tecla { animation: none; }
+}

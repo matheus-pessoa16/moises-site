@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { MapPin } from 'lucide-react'
+import { MapPin, Maximize2 } from 'lucide-react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import useVisor from '@/components/site/Visor'
+import { paraVisor } from '@/components/site/midias'
 import Foto from './Foto'
 import useParada from './useParada'
 import { FESTAS } from './conteudo'
@@ -18,6 +20,7 @@ export default function Eventos({ aoPedir }) {
   const trilho = useRef(null)
   const palco = useRef(null)
   const parada = useParada()
+  const [abrir, visor] = useVisor()
   const [{ n, vista, antes, entra }, setCena] = useState(() => ({ n: 0, vista: primeira(0), antes: null, entra: '' }))
   const festa = FESTAS[n]
   const foto = festa.fotos[vista]
@@ -55,10 +58,14 @@ export default function Eventos({ aoPedir }) {
     window.scrollTo({ top: topo + (alto * (i + 0.12)) / TOTAL, behavior: 'instant' })
   }
 
+  // o fundo também abre a foto; quem usa teclado tem o botão ao lado das miniaturas
+  const botaoTela = useRef(null)
+  const verInteira = () => abrir({ currentTarget: botaoTela.current }, festa.fotos.map(paraVisor), vista)
+
   return (
     <section id="eventos" ref={trilho} className={parada ? 'ev ev-parada' : 'ev'} tabIndex={-1} aria-labelledby="ev-titulo">
       <div ref={palco} className="ev-palco" style={{ '--cor': festa.cor }}>
-        <div className="ev-fotos">
+        <div className="ev-fotos" onClick={verInteira}>
           {[antes, foto].filter(Boolean).map((f) => (
             <div
               key={f.src} className={`ev-foto ${f.height > f.width ? 'ev-em-pe' : ''} ${f === foto ? entra : ''}`}
@@ -90,6 +97,11 @@ export default function Eventos({ aoPedir }) {
                 </button>
               </li>
             ))}
+            <li>
+              <button ref={botaoTela} type="button" className="ev-inteira" aria-label="Ver a foto em tela cheia" onClick={verInteira}>
+                <Maximize2 size={22} strokeWidth={2} aria-hidden="true" />
+              </button>
+            </li>
           </ul>
           <a href="#pedido" className="ev-quero" onClick={(ev) => aoPedir(ev, 'eventos')}>
             Quero algo assim
@@ -111,6 +123,7 @@ export default function Eventos({ aoPedir }) {
           ))}
         </ul>
       </div>
+      {visor}
     </section>
   )
 }

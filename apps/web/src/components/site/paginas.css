@@ -89,7 +89,7 @@ html:has(.pg) { scroll-behavior: auto; }
 .pg .sv-dito ul { display: grid; grid-template-columns: repeat(2, max-content); gap: 0.375rem 2.5rem; margin: 1.5rem 0 2rem; }
 .sv-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; }
 .sv-fotos { display: grid; grid-auto-rows: minmax(0, 1fr); min-height: 0; overflow: hidden; }
-.sv-fotos > div { min-height: 0; overflow: hidden; }
+.sv-fotos > div { position: relative; min-height: 0; overflow: hidden; }
 .sv-fotos img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- Galeria ---------- */
@@ -138,23 +138,6 @@ html:has(.pg) { scroll-behavior: auto; }
 }
 .gl-fim { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; margin-top: 5rem; }
 .gl-fim p { font-family: var(--letra-titulo); font-size: clamp(1.5rem, 2.8vw, 2.75rem); line-height: 1.1; letter-spacing: -0.025em; text-wrap: balance; }
-
-/* a foto em tela cheia */
-.gl-visor { position: fixed; inset: 0; z-index: 50; background: #010824; }
-.gl-visor:focus { outline: none; }
-.gl-carrossel { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100vh; height: 100dvh; }
-.gl-carrossel > .overflow-hidden { min-height: 0; }
-.gl-barra { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 72px; padding: 0.75rem var(--margem); }
-.ab .gl-barra h2 { font-size: clamp(1.125rem, 1.8vw, 1.75rem); line-height: 1.15; }
-.gl-barra p span { display: block; color: #c3d0f4; font-size: 1rem; }
-.gl-teclas { display: flex; gap: 0.5rem; }
-.gl-tecla { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; background: #fff; color: #01154a; cursor: pointer; }
-.gl-tecla:hover { background: var(--gelo); }
-.gl-visor .gl-slide { display: grid; place-items: center; height: 100%; padding: 0 var(--margem); }
-.gl-slide > img { width: 100%; height: 100%; object-fit: contain; }
-.gl-video { display: grid; justify-items: center; gap: 1rem; width: min(100%, 60rem); }
-.gl-video iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
-.gl-video a { text-decoration: underline; text-underline-offset: 0.3em; }
 
 /* ---------- Sobre ---------- */
 /* o azul é o da fachada */
@@ -224,8 +207,6 @@ html:has(.pg) { scroll-behavior: auto; }
   .gl-cores { position: relative; flex-wrap: nowrap; margin-inline: calc(-1 * var(--margem)); padding: 4px var(--margem); overflow-x: auto; scrollbar-width: none; scroll-padding-inline: var(--margem); }
   .gl-parede { --linha: 44vw; gap: 1.5rem 0.625rem; }
   .album-card { max-width: none; }
-  .gl-barra { min-height: 64px; padding: 0.5rem var(--margem); }
-  .gl-visor .gl-slide { padding: 0; }
 
   .pg .so-abre h1 { font-size: min(13.4vw, 7rem); }
   .so-loja img { height: min(64svh, 110vw); }

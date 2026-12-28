@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import Simbolo from '../Simbolo'
+import useVisor, { BotaoFoto } from '@/components/site/Visor'
+import { midiasDaFrente } from '@/components/site/midias'
 import Foto from './Foto'
 import { FRENTES } from './conteudo'
 import './palcos.css'
@@ -10,6 +12,7 @@ const proporcao = (f) => Math.min(1.8, f.width / f.height)
 // Uma aba por cor. A cor escolhida se espalha pela seção inteira a partir do botão, como tinta.
 export default function Frentes({ aoPedir }) {
   const [{ aberta, antes, x, y }, setTinta] = useState({ aberta: FRENTES[0].id, antes: FRENTES[0].fundo, x: 0, y: 0 })
+  const [abrir, visor] = useVisor()
   const secao = useRef(null)
   const abas = useRef([])
   const estreou = useRef(false)
@@ -92,13 +95,15 @@ export default function Frentes({ aoPedir }) {
         </div>
         {/* as duas fotos ficam da mesma altura, cada uma na sua proporção */}
         <div className="fr-fotos" style={{ '--soma': frente.fotos.reduce((s, f) => s + proporcao(f), 0) }}>
-          {frente.fotos.map((f) => (
+          {frente.fotos.map((f, n) => (
             <div key={f.src} className="fr-foto" style={{ flexGrow: proporcao(f), aspectRatio: proporcao(f) }}>
               <Foto foto={f} sizes="(max-width: 767px) 60vw, 40vw" />
+              <BotaoFoto alt={f.alt} onClick={(ev) => abrir(ev, midiasDaFrente(frente), n, ev.currentTarget)} />
             </div>
           ))}
         </div>
       </div>
+      {visor}
     </section>
   )
 }

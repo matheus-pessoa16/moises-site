@@ -17,7 +17,7 @@ export default function AlbumCard({ foto, titulo, detalhe, aoAbrir }) {
         {video && <span className="gl-tocar"><Play size={28} strokeWidth={1.75} fill="currentColor" aria-hidden="true" /></span>}
       </div>
       <h3>
-        <button type="button" onClick={aoAbrir}>
+        <button type="button" onClick={(ev) => aoAbrir(ev, ev.currentTarget.closest('.album-card').querySelector('.gl-quadro'))}>
           {titulo}
           {detalhe && <span>{detalhe}</span>}
         </button>
