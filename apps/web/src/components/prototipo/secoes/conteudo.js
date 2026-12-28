@@ -1,0 +1,160 @@
+// Conteúdo das seções depois da abertura. Textos e fotos se trocam aqui.
+const ARQUIVOS = import.meta.glob('@/assets/inicio/*.webp', {
+  eager: true,
+  // nunca embutir no JavaScript: as miniaturas são pequenas e cairiam dentro dele
+  query: '?url&no-inline',
+  import: 'default',
+})
+const arquivo = (nome) => ARQUIVOS[`/src/assets/inicio/${nome}.webp`]
+
+// larguras exportadas e proporção de cada foto
+export const foto = (nome, larguras, altura, alt) => ({
+  src: arquivo(`${nome}-${larguras[0]}`),
+  srcSet: larguras.map((l) => `${arquivo(`${nome}-${l}`)} ${l}w`).join(', '),
+  width: larguras[0],
+  height: altura,
+  alt,
+})
+
+// As 8 cores do símbolo. `braco` é o braço do desenho e `cor`, a cor dele.
+// `fundo` é essa cor ajustada para o texto em `tinta` passar de 7:1 de contraste.
+export const FRENTES = [
+  {
+    id: 'fachadas', braco: 'azul', nome: 'Fachadas', cor: '#3563e8', fundo: '#1f49c6', tinta: '#ffffff',
+    frase: 'A primeira coisa que o cliente vê, de dia e de noite',
+    itens: ['Fachada em ACM', 'Toldo com a sua marca', 'Projeto sob medida', 'Instalação'],
+    fotos: [
+      foto('fachada-chico', [1100, 640], 1445, 'Fachada vermelha da conveniência Seu Chico, iluminada à noite'),
+      foto('fachada-soberana', [1280, 720], 720, 'Panificadora Soberana com testeira e toldos personalizados'),
+    ],
+  },
+  {
+    id: 'letreiros', braco: 'ciano', nome: 'Letreiros', cor: '#00aedd', fundo: '#2cc0ec', tinta: '#01154a',
+    frase: 'Letra com relevo e luz, para ser lida do outro lado da rua',
+    itens: ['Letreiro em LED', 'Neon LED', 'Letra em relevo', 'Sinalização interna e externa'],
+    fotos: [
+      foto('letreiro-riacho', [739], 1144, 'Letreiro iluminado de Riacho de Santana com uma sanfona ao lado'),
+      foto('letreiro-novofio', [1600, 800], 1067, 'Letreiro branco aceso da clínica capilar Novo Fio'),
+    ],
+  },
+  {
+    id: 'grafica', braco: 'verde', nome: 'Gráfica rápida', cor: '#00b63a', fundo: '#22c95a', tinta: '#01154a',
+    frase: 'Do cartão à pulseira do evento',
+    itens: ['Impressos', 'Crachás', 'Pulseiras numeradas', 'Material corporativo'],
+    fotos: [
+      foto('grafica-leque', [1100, 640], 1467, 'Leques impressos da Moisés Nunes na mão'),
+      foto('grafica-pulseira', [960, 640], 1280, 'Folhas de pulseiras cor-de-rosa numeradas'),
+    ],
+  },
+  {
+    id: 'brindes', braco: 'amarelo', nome: 'Brindes', cor: '#ffc800', fundo: '#ffc800', tinta: '#01154a',
+    frase: 'A sua marca na mesa, na bolsa e na mão do cliente',
+    itens: ['Agendas', 'Canecas', 'Eco bags', 'Calendários, blocos e necessaires'],
+    fotos: [
+      foto('brinde-arena', [960, 640], 1280, 'Agenda da Arena Sport Beer com acabamento holográfico'),
+      foto('brinde-ecobag', [960, 640], 1280, 'Eco bag de algodão cru com estampa da Unibrisa'),
+    ],
+  },
+  {
+    id: 'fardamentos', braco: 'laranja', nome: 'Fardamentos', cor: '#ff8a1a', fundo: '#ff9430', tinta: '#01154a',
+    frase: 'A equipe, o bloco e a escola com a mesma cara',
+    itens: ['Uniforme de empresa', 'Abadá', 'Camisa de evento', 'Bordado e estampa'],
+    fotos: [
+      foto('farda-polo', [1100, 640], 1467, 'Camisa polo laranja bordada do Universidade Colégio e Curso'),
+      foto('farda-bloco', [1100, 640], 1467, 'Abadás azuis do Bloco Só Computa'),
+    ],
+  },
+  {
+    id: 'eventos', braco: 'vermelho', nome: 'Eventos', cor: '#ff3b48', fundo: '#a81026', tinta: '#ffffff',
+    frase: 'Cenografia que recebe o público e aguenta a festa',
+    itens: ['Pórtico', 'Palco e camarote', 'Ponto de venda', 'Stand'],
+    fotos: [
+      foto('evento-igrejinha', [976, 640], 1090, 'Igrejinha e cadeia cenográficas iluminadas no São João de Riacho de Santana'),
+      foto('evento-portico', [1600, 800], 1067, 'Pórtico de entrada da Finecap 2025 à noite'),
+    ],
+  },
+  {
+    id: '3d', braco: 'magenta', nome: '3D e laser', cor: '#da44ca', fundo: '#9a1f8e', tinta: '#ffffff',
+    frase: 'Peças que não existem na prateleira de ninguém',
+    itens: ['Troféus e medalhas', 'Maquetes e mascotes', 'Corte em acrílico e MDF', 'Caixas e placas'],
+    fotos: [
+      foto('lab-maquete', [1100, 640], 1467, 'Maquete dourada de um casarão ao lado de um obelisco, em impressão 3D'),
+      foto('lab-caixa', [960, 640], 1280, 'Caixa de MDF branco com encaixes cortados a laser'),
+    ],
+  },
+  {
+    id: 'adesivacao', braco: 'grafite', nome: 'Adesivação', cor: '#6b6b6b', fundo: '#4d4f55', tinta: '#ffffff',
+    frase: 'Carro, parede e vitrine trabalhando para a marca',
+    itens: ['Frotas de empresa', 'Veículos públicos', 'Consultórios e lojas', 'Vitrines'],
+    fotos: [
+      foto('adesivo-ambulancia', [1280, 720], 958, 'Ambulância de Francisco Dantas adesivada em verde e azul'),
+      foto('adesivo-consultorio', [1600, 800], 720, 'Consultório de dentista com parede adesivada'),
+    ],
+  },
+]
+
+// `mini` é a miniatura usada para trocar a foto do cartão
+const festa = (nome, larguras, altura, alt) => ({ ...foto(nome, larguras, altura, alt), mini: arquivo(`mini-${nome}`) })
+
+export const FESTAS = [
+  {
+    id: 'finecap',
+    nome: 'Finecap',
+    lugar: 'Pau dos Ferros, 2024 e 2025',
+    cor: '#da44ca',
+    texto: 'Pórtico, palco, camarotes, pontos de venda e a Área PCD',
+    // o letreiro é largo demais para a tela em pé, que abre com o pórtico
+    abreEmPe: 1,
+    fotos: [
+      festa('finecap-letreiro', [2200, 1100], 1467, 'Letreiro aceso “Viva a maior Finecap” sobre o palco, à noite'),
+      festa('evento-portico', [1600, 800], 1067, 'Pórtico de entrada da Finecap 2025 à noite'),
+      festa('finecap-coracoes', [1100, 640], 1650, 'Torre do palco com corações de luz e o público embaixo'),
+      festa('finecap-pcd', [1600, 800], 1067, 'Painel iluminado da Área PCD da Finecap 2025'),
+    ],
+  },
+  {
+    id: 'riacho',
+    nome: 'São João',
+    lugar: 'Riacho de Santana',
+    cor: '#ff8a1a',
+    texto: 'Uma fogueira que não apaga, sanfona gigante e a praça inteira vestida',
+    fotos: [
+      // no celular, o corte vai para o letreiro à direita do palco
+      { ...festa('sj-portal', [1600, 800], 900, 'Palco do São João de Riacho de Santana com bandeirinhas e contorno de luz'), corte: '82%' },
+      festa('sj-praca', [994, 640], 1600, 'Praça de Riacho de Santana vista de cima, com bandeirinhas e o palco'),
+      festa('sj-fogueira', [963, 640], 1600, 'Fogueira cenográfica com chamas vermelhas e amarelas iluminadas'),
+      festa('sj-sanfona', [739], 1162, 'Sanfona gigante com contorno de luz'),
+      festa('sj-carneirinho', [962, 640], 1600, 'São João menino com o carneirinho, iluminado por trás'),
+    ],
+  },
+  {
+    id: 'natal',
+    nome: 'Natal na\u00a0Serra',
+    lugar: 'Portalegre',
+    cor: '#00aedd',
+    texto: 'O casarão virou casa de doce, e a rua ganhou trenó',
+    fotos: [
+      festa('natal-casarao', [1600, 800], 1200, 'Casarão decorado com doces e biscoitos iluminados'),
+      festa('natal-palco', [1600, 800], 1200, 'Palco em forma de casinha de Natal com presentes'),
+      festa('natal-rua', [1599, 800], 899, 'Rua com casinhas de luz e um trenó iluminado no alto'),
+    ],
+  },
+]
+
+export const recorte = (nome, width, height, alt) => ({ src: arquivo(`peca-${nome}`), width, height, alt })
+
+export const ESTANTE = [
+  { nome: 'Mascote', texto: 'Em impressão 3D, com base', tamanho: 1, fundo: '#f2a900', tinta: '#01154a', ...recorte('mascote', 789, 1014, 'Urubu musculoso de uniforme rubro-negro em impressão 3D') },
+  { nome: 'Troféus', texto: 'Rainha da Vila 2024, em acrílico', tamanho: 0.86, fundo: '#3b1670', tinta: '#ffffff', ...recorte('rainha', 856, 825, 'Dois troféus de acrílico Rainha da Vila, um rosa e um amarelo') },
+  { nome: 'Comenda', texto: 'Câmara Municipal de Pau dos Ferros, 2026', tamanho: 0.94, fundo: '#0c4a38', tinta: '#ffffff', ...recorte('comenda', 989, 1100, 'Busto dourado sobre base preta com placa') },
+  { nome: 'Luminoso', texto: 'Para avisar que o estúdio está gravando', tamanho: 0.62, fundo: '#0a0f24', tinta: '#ffffff', luz: '#ff2a2a', ...recorte('noar', 699, 400, 'Caixa preta com o aviso “No ar” aceso em vermelho') },
+]
+
+export const LOJA = foto('loja', [1600, 800], 1200, 'Fachada azul da loja Moisés Nunes Comunicação Visual, com o letreiro em relevo aceso')
+
+export const MONTAGEM = [
+  { legenda: 'No chão, a arte vira estrutura', ...foto('montagem-chao', [1080, 640], 712, 'Equipe de capacete erguendo um painel magenta do chão') },
+  { legenda: 'No alto, cada pedaço no seu lugar', ...foto('montagem-altura', [1080, 640], 712, 'Montador com cinto de segurança dentro da estrutura do palco') },
+  { legenda: 'De dia, o palco pronto', ...foto('montagem-pronto', [1600, 800], 1200, 'Palco magenta da Finecap 2024 montado na praça vazia') },
+  { legenda: 'De noite, é da cidade', ...foto('montagem-festa', [2200, 1100], 1467, 'O mesmo palco à noite, com fogos e a praça lotada') },
+]

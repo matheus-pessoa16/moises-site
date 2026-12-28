@@ -1,0 +1,53 @@
+import { test, expect } from '@playwright/test'
+
+const PAGINAS = ['/', '/servicos', '/galeria', '/sobre', '/contato']
+
+// As folhas de Serviços ficam empilhadas: o foco traz para a frente a que estiver coberta.
+async function abrirDaFolha(page, name) {
+  const link = page.getByRole('link', { name })
+  await link.focus()
+  await link.click({ timeout: 5000 })
+}
+
+for (const pagina of PAGINAS) {
+  test(`${pagina} não sobra para os lados no celular`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(pagina, { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('h1').first()).toBeVisible()
+    const sobra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+    expect(sobra).toBeLessThanOrEqual(0)
+  })
+}
+
+test('o serviço escolhido chega preenchido no pedido e vai para o WhatsApp', async ({ page }) => {
+  await page.goto('/servicos', { waitUntil: 'domcontentloaded' })
+  await abrirDaFolha(page, 'Pedir orçamento de fachadas')
+  await expect(page).toHaveURL(/\/contato\?servico=fachadas#pedido/)
+  await expect(page.locator('select[name="frente"]')).toHaveValue('fachadas')
+  await page.locator('input[name="nome"]').fill('Maria')
+  const href = await page.getByRole('link', { name: 'Abrir no WhatsApp' }).getAttribute('href')
+  const texto = new URL(href).searchParams.get('text')
+  expect(texto).toContain('Sou Maria')
+  expect(texto).toContain('Serviço: Fachadas')
+})
+
+test('a galeria mostra as fotos da frente escolhida e abre a foto clicada', async ({ page }) => {
+  await page.goto('/servicos', { waitUntil: 'domcontentloaded' })
+  await abrirDaFolha(page, 'Ver fotos de brindes')
+  await expect(page.locator('h1')).toHaveText('Brindes')
+  await expect(page.locator('.album-card')).toHaveCount(10)
+  await page.getByRole('button', { name: 'Caneca' }).click()
+  const visor = page.getByRole('dialog')
+  await expect(visor).toContainText('2 de 10')
+  await page.keyboard.press('ArrowRight')
+  await expect(visor).toContainText('3 de 10')
+  await page.keyboard.press('Escape')
+  await expect(visor).toBeHidden()
+  await page.getByRole('button', { name: 'Todos' }).click()
+  await expect(page.locator('h1')).toHaveText('Galeria')
+})
+
+test('os endereços antigos da galeria continuam valendo', async ({ page }) => {
+  await page.goto('/galeria?category=toldo', { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('h1')).toHaveText('Fachadas')
+})

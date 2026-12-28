@@ -1,0 +1,176 @@
+/* Seções depois da abertura. Cores e fontes vêm de .ab (abertura.css). */
+
+.ab section:focus { outline: none; }
+.ab section { scroll-margin-top: 88px; }
+
+/* sem palavra sozinha na última linha */
+.ab section p { text-wrap: pretty; }
+.ab :is(.se-cabeca p, .pe-nota) { text-wrap: balance; }
+
+/* o site atual pinta todo título de branco; aqui cada seção manda na sua cor */
+.ab :is(h2, h3) { color: inherit; }
+
+.ab h3 {
+  font-family: var(--letra-titulo);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.ab ul,
+.ab ol { margin: 0; padding: 0; list-style: none; }
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---------- A noite da marca: fundo, cabeça e quadro das seções do símbolo ---------- */
+.se {
+  position: relative;
+  padding: 6rem var(--margem) 6.5rem;
+  overflow: clip;
+  background:
+    radial-gradient(60rem 40rem at 88% 4rem, #0a2872, transparent 70%),
+    linear-gradient(180deg, #020d3a, #01154a 45%, #020d3a);
+}
+.se-cabeca { position: relative; display: grid; gap: 1rem; margin-bottom: 2.5rem; }
+.se-cabeca h2 { max-width: 13em; font-size: clamp(2.25rem, 4.8vw, 5.5rem); text-wrap: balance; }
+.se-cabeca p { max-width: 46ch; color: #c3d0f4; }
+
+.se-quadro {
+  position: relative;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 16px;
+  background: rgb(9 28 92 / 0.72);
+}
+.se-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 1.75rem;
+  border-radius: 10px;
+  background: #00bfee;
+  color: #01154a;
+  font-weight: 600;
+}
+.se-botao:hover { background: #3bd2f7; }
+
+/* ---------- O pedido ---------- */
+.pe {
+  --cor: #00bfee;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 0 1.5rem;
+  align-items: start;
+}
+.pe-cabeca { grid-column: 1 / -1; max-width: 68%; }
+.pe-simbolo { top: 3.5rem; right: calc(var(--margem) - 2rem); width: clamp(12rem, 23vw, 26rem); }
+
+.pe-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding: 2rem; }
+.pe-form label { display: grid; gap: 0.5rem; font-size: 1rem; font-weight: 600; }
+.pe-largo { grid-column: 1 / -1; }
+.pe-caixa { position: relative; display: block; }
+.pe-caixa > svg { position: absolute; top: 50%; left: 1rem; translate: 0 -50%; color: #9db4f5; pointer-events: none; }
+.pe-caixa > .pe-seta { left: auto; right: 1rem; }
+.pe-form :is(input, select, textarea) {
+  width: 100%;
+  min-height: 56px;
+  padding: 0.875rem 1rem;
+  border: 1px solid #5873c4;
+  border-radius: 10px;
+  background: #03124a;
+  color: #fff;
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 400;
+}
+.pe-com-icone input { padding-left: 2.875rem; }
+.pe-form select { appearance: none; padding-right: 3rem; }
+.pe-form textarea { resize: vertical; }
+.pe-form ::placeholder { color: #9aa9d6; opacity: 1; }
+.pe-form :focus-visible { outline: 3px solid #00bfee; outline-offset: 2px; }
+
+.pe-ficha { position: sticky; top: 110px; padding: 1.75rem; border-top: 4px solid var(--cor); background: #06195a; }
+.pe-ficha h3 { display: flex; align-items: center; gap: 0.625rem; font-family: var(--letra-texto); font-size: 1.125rem; font-weight: 600; letter-spacing: 0; }
+.pe-ficha h3 svg { color: #25d366; }
+.pe-mensagem { min-height: 9rem; margin: 1.25rem 0 !important; padding: 1.25rem; border-radius: 12px 12px 12px 4px; background: #0b2675; font-size: 1.0625rem; white-space: pre-line; overflow-wrap: anywhere; }
+.pe-enviar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 56px;
+  border-radius: 10px;
+  background: #25d366;
+  color: #01154a;
+  font-weight: 600;
+}
+.pe-enviar:hover { background: #4be083; }
+.pe-nota { margin-top: 1rem !important; color: #c3d0f4; font-size: 0.9375rem; }
+
+/* ---------- Rodapé ---------- */
+.ro {
+  display: grid;
+  grid-template-columns: 1.4fr auto auto auto;
+  gap: 3rem clamp(1.75rem, 4vw, 5rem);
+  padding: 4.5rem var(--margem) 4rem;
+  /* a barra de cores que a gráfica imprime na borda da folha */
+  background:
+    linear-gradient(90deg, #3563e8 12.5%, #00aedd 0 25%, #00b63a 0 37.5%, #ffc800 0 50%, #ff8a1a 0 62.5%, #ff3b48 0 75%, #da44ca 0 87.5%, #6b6b6b 0) top / 100% 6px no-repeat,
+    #010824;
+  font-size: 1rem;
+}
+.ro-marca p { max-width: 16ch; font-family: var(--letra-titulo); font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.02em; }
+.ro-marca span { display: block; margin-top: 0.75rem; color: #c3d0f4; font-family: var(--letra-texto); font-size: 1rem; letter-spacing: 0; }
+.ro h2 { margin-bottom: 0.5rem; color: #5fd8fb; font-family: var(--letra-texto); font-size: 1rem; font-weight: 600; letter-spacing: 0; }
+.ro address,
+.ro nav,
+.ro-horario { display: grid; align-content: start; justify-items: start; font-style: normal; }
+.ro a { padding: 0.375rem 0; overflow-wrap: anywhere; }
+.ro a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.ro address p,
+.ro-horario p { padding: 0.375rem 0; }
+
+/* entre tablet deitado e notebook, a marca ganha uma linha só dela */
+@media (max-width: 1279.98px) {
+  .ro { grid-template-columns: auto auto auto; justify-content: space-between; }
+  .ro-marca { grid-column: 1 / -1; }
+}
+
+/* janela estreita deitada: uma coluna onde duas apertariam */
+@media (max-width: 1023.98px) {
+  .pe { grid-template-columns: minmax(0, 1fr); }
+  .pe { gap: 1.5rem; }
+  .pe-ficha { position: static; }
+}
+
+/* Celular e tela em pé. */
+@media (max-width: 767.98px), (max-aspect-ratio: 9/10) {
+  .ab section { scroll-margin-top: 64px; }
+
+  .se { padding: 4.5rem var(--margem) 4.5rem; }
+  .se-cabeca { margin-bottom: 1.75rem; }
+  .se-cabeca h2 { font-size: min(9.4vw, 4.5rem); }
+  /* o título quebra em três linhas curtas e o símbolo fica ao lado delas */
+  .pe-cabeca h2 { max-width: 7em; font-size: min(8.4vw, 4rem); }
+  .pe-simbolo { top: 4.25rem; right: var(--margem); width: min(23vw, 11rem); }
+
+  .pe { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .pe-cabeca { max-width: none; }
+  .pe-form { padding: 1.25rem; gap: 1.25rem; }
+  .pe-ficha { position: static; padding: 1.5rem 1.25rem; }
+  .pe-mensagem { min-height: 0; }
+
+  .ro { grid-template-columns: 1fr; justify-content: stretch; gap: 2rem; padding: 4rem var(--margem) 3rem; }
+  .ro a { padding: 0.625rem 0; }
+}
+
+@media (max-width: 479.98px) {
+  .pe-form { grid-template-columns: 1fr; }
+}

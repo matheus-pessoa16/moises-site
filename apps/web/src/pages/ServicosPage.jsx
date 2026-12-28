@@ -1,296 +1,97 @@
-import React from 'react';
-import { Helmet } from 'react-helmet';
-import { motion } from 'framer-motion';
-import { Lightbulb, Printer, Scissors, Car, Shirt, Gift, PartyPopper, Store, Building2, Sticker, FileText, Check } from 'lucide-react';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
-import { Button } from '@/components/ui/button';
-import { Link } from 'react-router-dom';
-import { WhatsAppButton } from '@/components/WhatsAppLink.jsx';
-import PageHero from '@/components/PageHero.jsx';
-import CtaSection from '@/components/CtaSection.jsx';
+import React, { useEffect, useRef } from 'react'
+import { Helmet } from 'react-helmet'
+import { Link } from 'react-router-dom'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Moldura from '@/components/site/Moldura'
+import { irPara } from '@/components/site/irPara'
+import Foto from '@/components/prototipo/secoes/Foto'
+import useParada from '@/components/prototipo/secoes/useParada'
+import { FRENTES } from '@/components/prototipo/secoes/conteudo'
 
-function ServicosPage() {
-  const services = [
-  {
-    id: 'led',
-    icon: Lightbulb,
-    title: 'Fachadas em ACM',
-    description: 'Fachadas em ACM de alta qualidade que destacam sua marca com durabilidade e impacto visual. Utilizamos materiais premium e iluminação LED para garantir visibilidade 24 horas por dia.',
-    image: 'https://horizons-cdn.hostinger.com/8cf04d40-a2cd-4e8d-966c-90768c888606/b08f42727d5c43268a55d2df057e9638.jpg',
-    imageAlt: 'Fachada em ACM vermelha com logo SEU CHICO CONVENIÊNCIA em letras brancas 3D, iluminada com spots de LED',
-    colorVar: '--secondary',
-    benefits: [
-      'Alta durabilidade e resistência',
-      'Visibilidade noturna garantida com spot de LED',
-      'Manutenção simplificada',
-      'Design personalizado'
-    ]
-  },
-  {
-    id: 'evento',
-    icon: PartyPopper,
-    title: 'Eventos',
-    description: 'Estruturas profissionais para eventos de todos os tamanhos. Montagem de pórticos, camarotes, pontos de venda e ambientação completa para feiras, shows e eventos corporativos.',
-    image: 'https://lh3.googleusercontent.com/d/1kYT20yjI-B6chpBdskr5ErMkRArqoyiZ=w1000?authuser=0',
-    imageAlt: 'Pórtico da Finecap 2024',
-    colorVar: '--accent',
-    benefits: [
-      'Estruturas robustas e seguras',
-      'Montagem e desmontagem rápida',
-      'Projetos personalizados',
-      'Experiência em grandes eventos',
-      'Atendimento de ponta a ponta'
-    ]
-  },
-  {
-    id: 'impressao',
-    icon: Printer,
-    title: 'Impressão 3D',
-    description: 'Impressão 3D profissional com cores vibrantes e acabamento resistente. Ideal para maquetes, mascotes, troféus e peças personalizadas com alta qualidade.',
-    image: 'https://lh3.googleusercontent.com/d/1HaMHametd2kV9BIC-bBw_LzF_8vXc0G0=w1000?authuser=0',
-    imageAlt: 'Impressão de maquete 3D, com cores vibrantes e acabamento resistente',
-    colorVar: '--secondary',
-    benefits: [
-      'Alta resolução de impressão',
-      'Cores vibrantes e duráveis',
-      'Acabamento profissional',
-      'Materiais resistentes',
-      'Projetos personalizados'
-    ]
-  },
-  {
-    id: 'laser',
-    icon: Scissors,
-    title: 'Corte a Laser',
-    description: 'Precisão milimétrica em cortes a laser para diversos materiais. Ideal para projetos que exigem acabamento perfeito e detalhes complexos em acrílico, MDF e outros.',
-    image: 'https://lh3.googleusercontent.com/d/1qddVMZliepP-4nBA9Rk9hJcJay91883N=w1000?authuser=0',
-    imageAlt: 'Peça decorativa em acrílico com corte a laser de precisão',
-    colorVar: '--accent',
-    benefits: [
-      'Precisão absoluta nos cortes',
-      'Acabamento limpo e profissional',
-      'Versatilidade de materiais',
-      'Projetos personalizados',
-      'Rapidez na execução'
-    ]
-  },
-  {
-    id: 'fardamentos',
-    icon: Shirt,
-    title: 'Fardamentos',
-    description: 'Uniformes personalizados que fortalecem a identidade visual da sua equipe. Qualidade superior em tecidos, bordados e acabamentos para empresas e eventos.',
-    image: 'https://lh3.googleusercontent.com/d/1VsIJUJf0CkuYFNCOcWcISr0UzvYZweVE=w1000?authuser=0',
-    imageAlt: 'Linha completa de uniformes personalizados para equipe corporativa',
-    colorVar: '--secondary',
-    benefits: [
-      'Tecidos de alta qualidade',
-      'Personalização completa',
-      'Diversos modelos disponíveis',
-      'Tamanhos variados',
-      'Entrega programada'
-    ]
-  },
-  {
-    id: 'toldo',
-    icon: Store,
-    title: 'Toldos',
-    description: 'Toldos personalizados com design e cores da sua marca. Soluções de alta qualidade e durabilidade para comércios, escritórios e residências.',
-    image: 'https://lh3.googleusercontent.com/d/1W3BcpxPxgmYE0LhfD4GIrIggWWgP2wP8=w1000?authuser=0',
-    imageAlt: 'Toldo personalizado com design e cores da marca',
-    colorVar: '--primary',
-    benefits: [
-      'Alta qualidade e durabilidade',
-      'Design personalizado',
-      'Proteção solar eficiente',
-      'Instalação profissional',
-      'Manutenção simplificada'
-    ]
-  },
-  {
-    id: 'fachada',
-    icon: Building2,
-    title: 'Fachadas e Letreiros',
-    description: 'Fachadas profissionais para empresas de todos os tamanhos. Letreiros luminosos, sinalização interna e externa com qualidade excepcional.',
-    image: 'https://lh3.googleusercontent.com/d/1zYhRTijnT2tj52ix_0zzNUqPa1b67ERX=w1000?authuser=0',
-    imageAlt: 'Fachada profissional para empresas com qualidade excepcional',
-    colorVar: '--secondary',
-    benefits: [
-      'Projetos sob medida',
-      'Materiais de alta qualidade',
-      'Instalação profissional',
-      'Manutenção preventiva',
-      'Visibilidade impactante'
-    ]
-  },
-  {
-    id: 'brinde',
-    icon: Gift,
-    title: 'Brindes',
-    description: 'Brindes corporativos personalizados que encantam e fortalecem sua marca. Amplo catálogo de produtos incluindo agendas, canecas, crachás e muito mais.',
-    image: 'https://lh3.googleusercontent.com/d/151ogyxesWMh5wX8m-wL9nPREYb0gA_hk=w1000?authuser=0',
-    imageAlt: 'Kit de brindes corporativos personalizados',
-    colorVar: '--accent',
-    benefits: [
-      'Amplo catálogo de produtos',
-      'Personalização exclusiva',
-      'Qualidade garantida',
-      'Entrega pontual',
-      'Consultoria especializada'
-    ]
-  },
-  {
-    id: 'adesivacao',
-    icon: Sticker,
-    title: 'Adesivação',
-    description: 'Adesivação profissional e de alta qualidade para estruturas comerciais. Soluções estéticas para consultórios, lojas e ambientes corporativos.',
-    image: 'https://lh3.googleusercontent.com/d/1wS7vhY3Vu1zOgdibVRbblNvuxusr7w7a=w1000?authuser=0',
-    imageAlt: 'Adesivação estética para consultório de dentista',
-    colorVar: '--primary',
-    benefits: [
-      'Alta durabilidade',
-      'Reprodução fiel de projetos',
-      'Qualidade de impressão',
-      'Acabamento superior',
-      'Aplicação profissional'
-    ]
-  },
-  {
-    id: 'grafica_rapida',
-    icon: FileText,
-    title: 'Gráfica Rápida',
-    description: 'Soluções gráficas rápidas e de qualidade para todas as suas necessidades. Impressões, crachás, pulseiras sinalizadoras e material corporativo.',
-    image: 'https://lh3.googleusercontent.com/d/19LjW-GeRJGFrXe141Oxh7Fb7DoCfX9v2=w1000?authuser=0',
-    imageAlt: 'Impressões personalizadas de alta qualidade',
-    colorVar: '--secondary',
-    benefits: [
-      'Entrega rápida',
-      'Alta qualidade de impressão',
-      'Diversos materiais',
-      'Atendimento personalizado',
-      'Preços competitivos'
-    ]
-  },
-  {
-    id: 'frota',
-    icon: Car,
-    title: 'Frotas',
-    description: 'Adesivação personalizada de alta qualidade para frotas de veículos. Atendemos empresas privadas e órgãos públicos com excelência.',
-    image: 'https://lh3.googleusercontent.com/d/1YeNQW_mB47oM8oIwvFfPN8IN2NrCDz0B=w1000?authuser=0',
-    imageAlt: 'Adesivação personalizada para veículos de empresas',
-    colorVar: '--primary',
-    benefits: [
-      'Padronização da frota',
-      'Alta durabilidade',
-      'Reprodução fiel de projetos',
-      'Qualidade profissional',
-      'Produção em escala'
-    ]
+gsap.registerPlugin(ScrollTrigger)
+
+const cores = (f) => ({ '--cor': f.cor, '--fundo': f.fundo, '--tinta': f.tinta, '--sobre': f.tinta === '#ffffff' ? '#01154a' : '#ffffff' })
+// na adesivação as duas fotos são deitadas e dividem a coluna
+const fotosDe = (f) => (f.id === 'adesivacao' ? f.fotos : f.fotos.slice(0, 1))
+
+// Oito folhas de cor, uma sobre a outra, como num mostruário de tintas.
+export default function ServicosPage() {
+  const folhas = useRef(null)
+  const parada = useParada()
+
+  useEffect(() => {
+    if (parada) return undefined
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray('.sv-folha').forEach((folha) => {
+        // a folha gruda no topo; quem mede a chegada é a marca parada antes dela
+        gsap.fromTo(folha.querySelectorAll('img'), { scale: 1.2 }, {
+          scale: 1, ease: 'none',
+          scrollTrigger: { trigger: folha.previousElementSibling, start: 'top bottom', end: 'top top', scrub: 0.4 },
+        })
+      })
+    }, folhas)
+    return () => ctx.revert()
+  }, [parada])
+
+  // pelo teclado, a folha coberta pela seguinte volta para a frente
+  const descobrir = (ev) => {
+    const marca = ev.currentTarget.previousElementSibling
+    const proxima = ev.currentTarget.nextElementSibling
+    if (proxima && proxima.getBoundingClientRect().top < ev.target.getBoundingClientRect().bottom) marca.scrollIntoView({ behavior: 'instant' })
   }
-  ];
 
   return (
-    <>
+    <Moldura>
       <Helmet>
-        <title>Serviços - Moisés Nunes Comunicação Visual</title>
-        <meta name="description" content="Conheça nossos serviços: Fachadas em ACM, impressão rápida, cortes a laser, Router CNC, fardamentos e brindes personalizados." />
+        <title>Serviços | Moisés Nunes Comunicação Visual</title>
+        <meta name="description" content="Fachadas, letreiros, gráfica rápida, brindes, fardamentos, eventos, 3D e laser e adesivação em Pau dos Ferros, RN. Veja as fotos e peça seu orçamento." />
       </Helmet>
 
-      <div className="min-h-screen flex flex-col">
-        <Header />
+      <section className="sv-abre" aria-labelledby="sv-titulo">
+        <div className="sv-cabeca">
+          <h1 id="sv-titulo">Tudo o que a gente faz</h1>
+          <p>Cada cor do nosso símbolo é uma frente de trabalho</p>
+        </div>
+        <ul className="sv-lista">
+          {FRENTES.map((f) => (
+            <li key={f.id} style={cores(f)}>
+              <a href={`#${f.id}`} onClick={irPara}>
+                <span className="sv-nome">{f.nome}</span>
+                <span className="sv-frase">{f.frase}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-        {/* Hero Section */}
-        <PageHero
-          title="Nossos"
-          highlight="serviços"
-          subtitle="Soluções vibrantes e completas em comunicação visual com qualidade profissional e atendimento personalizado."
-        />
-
-        {/* Services Detail Section */}
-        <section className="py-24">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="space-y-32">
-              {services.map((service, index) => (
-                <motion.div
-                  key={service.id}
-                  id={service.id}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-100px" }}
-                  transition={{ duration: 0.6 }}
-                  className={`grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-center ${
-                    index % 2 === 1 ? 'md:flex-row-reverse' : ''
-                  }`}
-                  style={{ '--section-accent': `var(${service.colorVar})` }}
-                >
-                  <div className={index % 2 === 1 ? 'md:order-2' : ''}>
-                    <div className="mb-6 inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-[hsl(var(--section-accent))]/10 text-[hsl(var(--section-accent))] shadow-sm">
-                      <service.icon className="w-10 h-10" />
-                    </div>
-                    <h2 className="text-3xl md:text-4xl font-extrabold mb-6 text-white">{service.title}</h2>
-                    <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-                      {service.description}
-                    </p>
-                    <div className="space-y-4 mb-10">
-                      {service.benefits.map((benefit, idx) => (
-                        <div key={idx} className="flex items-start gap-4">
-                          <div className="mt-1.5 flex-shrink-0">
-                            <div className="w-6 h-6 rounded-full bg-[hsl(var(--section-accent))]/20 flex items-center justify-center">
-                              <Check className="w-3.5 h-3.5 text-[hsl(var(--section-accent))] font-bold" />
-                            </div>
-                          </div>
-                          <span className="text-foreground font-medium text-lg">{benefit}</span>
-                        </div>
-                      ))}
-                    </div>
-                    <div className="flex flex-wrap gap-4">
-                      <WhatsAppButton
-                        message="Olá! Gostaria de solicitar um orçamento."
-                        size="lg"
-                        className="gradient-primary-secondary transition-all duration-300 active:scale-[0.98] shadow-md"
-                      >
-                        Solicitar orçamento
-                      </WhatsAppButton>
-                      <Button
-                        asChild
-                        variant="outline"
-                        size="lg"
-                        className="border-[hsl(var(--section-accent))]/40 text-[hsl(var(--section-accent))] hover:bg-[hsl(var(--section-accent))]/10 transition-all duration-300"
-                      >
-                        <Link to={`/galeria?category=${service.id}`}>
-                          Ver na galeria
-                        </Link>
-                      </Button>
-                    </div>
+      <div ref={folhas} className="sv-folhas">
+        {FRENTES.map((f) => (
+          <React.Fragment key={f.id}>
+            <div id={f.id} className="sv-marca" tabIndex={-1} aria-label={f.nome} role="group" />
+            <section className="sv-folha" style={cores(f)} aria-labelledby={`sv-${f.id}`} onFocus={descobrir}>
+              <div className="sv-dito">
+                <h2 id={`sv-${f.id}`} style={{ '--letras': Math.max(...f.nome.split(' ').map((p) => p.length)) }}>{f.nome}</h2>
+                <div>
+                  <p>{f.frase}</p>
+                  <ul>{f.itens.map((i) => <li key={i}>{i}</li>)}</ul>
+                  <div className="sv-acoes">
+                    <Link to={`/contato?servico=${f.id}#pedido`} className="pg-botao">
+                      Pedir orçamento<span className="so-leitor"> de {f.nome.toLowerCase()}</span>
+                    </Link>
+                    <Link to={`/galeria?category=${f.id}`} className="pg-elo">
+                      Ver fotos<span className="so-leitor"> de {f.nome.toLowerCase()}</span>
+                    </Link>
                   </div>
-                  <div className={index % 2 === 1 ? 'md:order-1' : ''}>
-                    <div className="rounded-3xl overflow-hidden shadow-2xl relative group ring-1 ring-white/10">
-                      <div className="absolute inset-0 bg-[hsl(var(--section-accent))]/20 mix-blend-overlay z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                      <img 
-                        src={service.image} 
-                        alt={service.imageAlt}
-                        className="w-full h-full object-cover aspect-[4/3] transform transition-transform duration-700 group-hover:scale-105"
-                      />
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Section */}
-        <CtaSection
-          title="Precisa de um orçamento personalizado?"
-          subtitle="Nossa equipe está pronta para atender suas necessidades e criar a solução perfeita, com as cores e o impacto que sua marca exige."
-          ctaLabel="Entre em contato agora"
-          ctaMessage="Olá! Preciso de um orçamento personalizado."
-        />
-
-        <Footer />
+                </div>
+              </div>
+              <div className="sv-fotos">
+                {fotosDe(f).map((x) => <div key={x.src}><Foto foto={x} sizes="(max-width: 767px) 100vw, 44vw" /></div>)}
+              </div>
+            </section>
+          </React.Fragment>
+        ))}
       </div>
-    </>
-  );
+    </Moldura>
+  )
 }
-
-export default ServicosPage;

@@ -1,15 +1,17 @@
-import React from 'react';
-import { Route, Routes, BrowserRouter as Router } from 'react-router-dom';
+import React, { Suspense, lazy } from 'react';
+import { Navigate, Route, Routes, BrowserRouter as Router } from 'react-router-dom';
 import { Toaster } from '@/components/ui/sonner';
 import ScrollToTop from './components/ScrollToTop.jsx';
-import HomePage from './pages/HomePage.jsx';
-import ServicosPage from './pages/ServicosPage.jsx';
-import GaleriaPage from './pages/GaleriaPage.jsx';
-import SobrePage from './pages/SobrePage.jsx';
-import ContatoPage from './pages/ContatoPage.jsx';
-import PrivacyPage from './pages/PrivacyPage.jsx';
-import TermosPage from './pages/TermosPage.jsx';
-import TrabalheConoscoPage from './pages/TrabalheConoscoPage.jsx';
+
+// Cada página carrega à parte: só a inicial leva a abertura em 3D.
+const HomePage = lazy(() => import('./pages/HomePage.jsx'));
+const ServicosPage = lazy(() => import('./pages/ServicosPage.jsx'));
+const GaleriaPage = lazy(() => import('./pages/GaleriaPage.jsx'));
+const SobrePage = lazy(() => import('./pages/SobrePage.jsx'));
+const ContatoPage = lazy(() => import('./pages/ContatoPage.jsx'));
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage.jsx'));
+const TermosPage = lazy(() => import('./pages/TermosPage.jsx'));
+const TrabalheConoscoPage = lazy(() => import('./pages/TrabalheConoscoPage.jsx'));
 
 function NotFound() {
   return (
@@ -33,17 +35,21 @@ function App() {
     <Router>
       <ScrollToTop />
       <Toaster />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/servicos" element={<ServicosPage />} />
-        <Route path="/galeria" element={<GaleriaPage />} />
-        <Route path="/sobre" element={<SobrePage />} />
-        <Route path="/contato" element={<ContatoPage />} />
-        <Route path="/privacidade" element={<PrivacyPage />} />
-        <Route path="/termos" element={<TermosPage />} />
-        <Route path="/trabalhe-conosco" element={<TrabalheConoscoPage />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      <Suspense fallback={<div className="min-h-screen bg-background" />}>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/servicos" element={<ServicosPage />} />
+          <Route path="/galeria" element={<GaleriaPage />} />
+          <Route path="/sobre" element={<SobrePage />} />
+          <Route path="/contato" element={<ContatoPage />} />
+          <Route path="/privacidade" element={<PrivacyPage />} />
+          <Route path="/termos" element={<TermosPage />} />
+          <Route path="/trabalhe-conosco" element={<TrabalheConoscoPage />} />
+          {/* endereço antigo do redesign */}
+          <Route path="/prototipo" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
     </Router>
   );
 }

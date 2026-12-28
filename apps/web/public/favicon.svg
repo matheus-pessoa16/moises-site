@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    
+    <linearGradient id="cyan-f1" gradientUnits="userSpaceOnUse" x1="395" y1="30" x2="455" y2="195">
+      <stop offset="0%" stop-color="#07223B" />
+      <stop offset="38%" stop-color="#008AC7" />
+      <stop offset="100%" stop-color="#00BCEE" />
+    </linearGradient>
+    <linearGradient id="cyan-f2" gradientUnits="userSpaceOnUse" x1="414" y1="20" x2="586" y2="115">
+      <stop offset="0%" stop-color="#6097C9" />
+      <stop offset="100%" stop-color="#3E84BD" />
+    </linearGradient>
+    <linearGradient id="cyan-f3" gradientUnits="userSpaceOnUse" x1="605" y1="30" x2="560" y2="205">
+      <stop offset="0%" stop-color="#08C8F2" />
+      <stop offset="100%" stop-color="#00A4D9" />
+    </linearGradient>
+    <linearGradient id="cyan-f4" gradientUnits="userSpaceOnUse" x1="560" y1="235" x2="655" y2="215">
+      <stop offset="0%" stop-color="#009BD1" />
+      <stop offset="100%" stop-color="#006694" />
+    </linearGradient>
+
+    
+    <linearGradient id="green-f1" gradientUnits="userSpaceOnUse" x1="395" y1="30" x2="455" y2="195">
+      <stop offset="0%" stop-color="#0B3B16" />
+      <stop offset="38%" stop-color="#00A632" />
+      <stop offset="100%" stop-color="#00D948" />
+    </linearGradient>
+    <linearGradient id="green-f2" gradientUnits="userSpaceOnUse" x1="414" y1="20" x2="586" y2="115">
+      <stop offset="0%" stop-color="#199E3D" />
+      <stop offset="100%" stop-color="#098A32" />
+    </linearGradient>
+    <linearGradient id="green-f3" gradientUnits="userSpaceOnUse" x1="605" y1="30" x2="560" y2="205">
+      <stop offset="0%" stop-color="#00CE42" />
+      <stop offset="100%" stop-color="#00B338" />
+    </linearGradient>
+    <linearGradient id="green-f4" gradientUnits="userSpaceOnUse" x1="560" y1="235" x2="655" y2="215">
+      <stop offset="0%" stop-color="#00AD38" />
+      <stop offset="100%" stop-color="#067328" />
+    </linearGradient>
+
+    
+    <linearGradient id="yellow-f1" gradientUnits="userSpaceOnUse" x1="395" y1="30" x2="455" y2="195">
+      <stop offset="0%" stop-color="#592F00" />
+      <stop offset="38%" stop-color="#F2AC00" />
+      <stop offset="100%" stop-color="#FFD900" />
+    </linearGradient>
+    <linearGradient id="yellow-f2" gradientUnits="userSpaceOnUse" x1="414" y1="20" x2="586" y2="115">
+      <stop offset="0%" stop-color="#F7BA00" />
+      <stop offset="100%" stop-color="#E89D00" />
+    </linearGradient>
+    <linearGradient id="yellow-f3" gradientUnits="userSpaceOnUse" x1="605" y1="30" x2="560" y2="205">
+      <stop offset="0%" stop-color="#FFD40A" />
+      <stop offset="100%" stop-color="#F2B200" />
+    </linearGradient>
+    <linearGradient id="yellow-f4" gradientUnits="userSpaceOnUse" x1="560" y1="235" x2="655" y2="215">
+      <stop offset="0%" stop-color="#F5B800" />
+      <stop offset="100%" stop-color="#C97E00" />
+    </linearGradient>
+
+    
+    <linearGradient id="orange-f1" gradientUnits="userSpaceOnUse" x1="395" y1="30" x2="455" y2="195">
+      <stop offset="0%" stop-color="#4A1700" />
+      <stop offset="38%" stop-color="#DE5F00" />
+      <stop offset="100%" stop-color="#FF9624" />
+    </linearGradient>
+    <linearGradient id="orange-f2" gradientUnits="userSpaceOnUse" x1="414" y1="20" x2="586" y2="115">
+      <stop offset="0%" stop-color="#ED6B07" />
+      <stop offset="100%" stop-color="#D45300" />
+    </linearGradient>
+    <linearGradient id="orange-f3" gradientUnits="userSpaceOnUse" x1="605" y1="30" x2="560" y2="205">
+      <stop offset="0%" stop-color="#FF8F1C" />
+      <stop offset="100%" stop-color="#EB6B05" />
+    </linearGradient>
+    <linearGradient id="orange-f4" gradientUnits="userSpaceOnUse" x1="560" y1="235" x2="655" y2="215">
+      <stop offset="0%" stop-color="#EB6F07" />
+      <stop offset="100%" stop-color="#B04200" />
+    </linearGradient>
+
+    
+    <linearGradient id="red-f1" gradientUnits="userSpaceOnUse" x1="395" y1="30" x2="455" y2="195">
+      <stop offset="0%" stop-color="#4D080E" />
+      <stop offset="38%" stop-color="#E32232" />
+      <stop offset="100%" stop-color="#FF525E" />
+    </linearGradient>
+    <linearGradient id="red-f2" gradientUnits="userSpaceOnUse" x1="414" y1="20" x2="586" y2="115">
+      <stop offset="0%" stop-color="#F22939" />
+      <stop offset="100%" stop-color="#D91828" />
+    </linearGradient>
+    <linearGradient id="red-f3" gradientUnits="userSpaceOnUse" x1="605" y1="30" x2="560" y2="205">
+      <stop offset="0%" stop-color="#FF4A57" />
+      <stop offset="100%" stop-color="#E82332" />
+    </linearGradient>
+    <linearGradient id="red-f4" gradientUnits="userSpaceOnUse" x1="560" y1="235" x2="655" y2="215">
+      <stop offset="0%" stop-color="#E62535" />
+      <stop offset="100%" stop-color="#A8111E" />
+    </linearGradient>
+
+    
+    <linearGradient id="gray-f1" gradientUnits="userSpaceOnUse" x1="395" y1="30" x2="455" y2="195">
+      <stop offset="0%" stop-color="#1A1A1A" />
+      <stop offset="38%" stop-color="#616161" />
+      <stop offset="100%" stop-color="#878787" />
+    </linearGradient>
+    <linearGradient id="gray-f2" gradientUnits="userSpaceOnUse" x1="414" y1="20" x2="586" y2="115">
+      <stop offset="0%" stop-color="#5C5C5C" />
+      <stop offset="100%" stop-color="#4A4A4A" />
+    </linearGradient>
+    <linearGradient id="gray-f3" gradientUnits="userSpaceOnUse" x1="605" y1="30" x2="560" y2="205">
+      <stop offset="0%" stop-color="#8F8F8F" />
+      <stop offset="100%" stop-color="#6E6E6E" />
+    </linearGradient>
+    <linearGradient id="gray-f4" gradientUnits="userSpaceOnUse" x1="560" y1="235" x2="655" y2="215">
+      <stop offset="0%" stop-color="#6B6B6B" />
+      <stop offset="100%" stop-color="#3D3D3D" />
+    </linearGradient>
+
+    
+    <linearGradient id="magenta-f1" gradientUnits="userSpaceOnUse" x1="395" y1="30" x2="455" y2="195">
+      <stop offset="0%" stop-color="#450A3F" />
+      <stop offset="38%" stop-color="#C92EB8" />
+      <stop offset="100%" stop-color="#F04DE0" />
+    </linearGradient>
+    <linearGradient id="magenta-f2" gradientUnits="userSpaceOnUse" x1="414" y1="20" x2="586" y2="115">
+      <stop offset="0%" stop-color="#B835AD" />
+      <stop offset="100%" stop-color="#9E2594" />
+    </linearGradient>
+    <linearGradient id="magenta-f3" gradientUnits="userSpaceOnUse" x1="605" y1="30" x2="560" y2="205">
+      <stop offset="0%" stop-color="#D94CD1" />
+      <stop offset="100%" stop-color="#BF34B8" />
+    </linearGradient>
+    <linearGradient id="magenta-f4" gradientUnits="userSpaceOnUse" x1="560" y1="235" x2="655" y2="215">
+      <stop offset="0%" stop-color="#BF35B8" />
+      <stop offset="100%" stop-color="#871B82" />
+    </linearGradient>
+
+    
+    <linearGradient id="blue-f1" gradientUnits="userSpaceOnUse" x1="395" y1="30" x2="455" y2="195">
+      <stop offset="0%" stop-color="#11194A" />
+      <stop offset="38%" stop-color="#2E54D9" />
+      <stop offset="100%" stop-color="#4A77FF" />
+    </linearGradient>
+    <linearGradient id="blue-f2" gradientUnits="userSpaceOnUse" x1="414" y1="20" x2="586" y2="115">
+      <stop offset="0%" stop-color="#3C52CC" />
+      <stop offset="100%" stop-color="#2E42B8" />
+    </linearGradient>
+    <linearGradient id="blue-f3" gradientUnits="userSpaceOnUse" x1="605" y1="30" x2="560" y2="205">
+      <stop offset="0%" stop-color="#4A75FF" />
+      <stop offset="100%" stop-color="#345CE0" />
+    </linearGradient>
+    <linearGradient id="blue-f4" gradientUnits="userSpaceOnUse" x1="560" y1="235" x2="655" y2="215">
+      <stop offset="0%" stop-color="#355AE0" />
+      <stop offset="100%" stop-color="#1F369E" />
+    </linearGradient>
+  </defs>
+
+  
+  <g id="frente-ciano" transform="rotate(0 500 500)">
+    <path d="M 451.60 220.43 L 358.41 158.16 L 380.31 48.03 A 34.82 34.82 0 0 1 414.47 20 L 500 148 Z" fill="url(#cyan-f1)" />
+    <path d="M 414.47 20 L 585.53 20 L 500 148 Z" fill="url(#cyan-f2)" />
+    <path d="M 585.53 20 A 34.82 34.82 0 0 1 619.69 48.03 L 641.59 158.16 L 548.40 220.43 L 500 148 Z" fill="url(#cyan-f3)" />
+    <path d="M 641.59 158.16 L 663.46 268.09 A 112.08 112.08 0 0 1 548.40 220.43 Z" fill="url(#cyan-f4)" />
+  </g>
+
+  
+  <g id="frente-verde" transform="rotate(45 500 500)">
+    <path d="M 451.60 220.43 L 358.41 158.16 L 380.31 48.03 A 34.82 34.82 0 0 1 414.47 20 L 500 148 Z" fill="url(#green-f1)" />
+    <path d="M 414.47 20 L 585.53 20 L 500 148 Z" fill="url(#green-f2)" />
+    <path d="M 585.53 20 A 34.82 34.82 0 0 1 619.69 48.03 L 641.59 158.16 L 548.40 220.43 L 500 148 Z" fill="url(#green-f3)" />
+    <path d="M 641.59 158.16 L 663.46 268.09 A 112.08 112.08 0 0 1 548.40 220.43 Z" fill="url(#green-f4)" />
+  </g>
+
+  
+  <g id="frente-amarelo" transform="rotate(90 500 500)">
+    <path d="M 451.60 220.43 L 358.41 158.16 L 380.31 48.03 A 34.82 34.82 0 0 1 414.47 20 L 500 148 Z" fill="url(#yellow-f1)" />
+    <path d="M 414.47 20 L 585.53 20 L 500 148 Z" fill="url(#yellow-f2)" />
+    <path d="M 585.53 20 A 34.82 34.82 0 0 1 619.69 48.03 L 641.59 158.16 L 548.40 220.43 L 500 148 Z" fill="url(#yellow-f3)" />
+    <path d="M 641.59 158.16 L 663.46 268.09 A 112.08 112.08 0 0 1 548.40 220.43 Z" fill="url(#yellow-f4)" />
+  </g>
+
+  
+  <g id="frente-laranja" transform="rotate(135 500 500)">
+    <path d="M 451.60 220.43 L 358.41 158.16 L 380.31 48.03 A 34.82 34.82 0 0 1 414.47 20 L 500 148 Z" fill="url(#orange-f1)" />
+    <path d="M 414.47 20 L 585.53 20 L 500 148 Z" fill="url(#orange-f2)" />
+    <path d="M 585.53 20 A 34.82 34.82 0 0 1 619.69 48.03 L 641.59 158.16 L 548.40 220.43 L 500 148 Z" fill="url(#orange-f3)" />
+    <path d="M 641.59 158.16 L 663.46 268.09 A 112.08 112.08 0 0 1 548.40 220.43 Z" fill="url(#orange-f4)" />
+  </g>
+
+  
+  <g id="frente-vermelho" transform="rotate(180 500 500)">
+    <path d="M 451.60 220.43 L 358.41 158.16 L 380.31 48.03 A 34.82 34.82 0 0 1 414.47 20 L 500 148 Z" fill="url(#red-f1)" />
+    <path d="M 414.47 20 L 585.53 20 L 500 148 Z" fill="url(#red-f2)" />
+    <path d="M 585.53 20 A 34.82 34.82 0 0 1 619.69 48.03 L 641.59 158.16 L 548.40 220.43 L 500 148 Z" fill="url(#red-f3)" />
+    <path d="M 641.59 158.16 L 663.46 268.09 A 112.08 112.08 0 0 1 548.40 220.43 Z" fill="url(#red-f4)" />
+  </g>
+
+  
+  <g id="frente-grafite" transform="rotate(225 500 500)">
+    <path d="M 451.60 220.43 L 358.41 158.16 L 380.31 48.03 A 34.82 34.82 0 0 1 414.47 20 L 500 148 Z" fill="url(#gray-f1)" />
+    <path d="M 414.47 20 L 585.53 20 L 500 148 Z" fill="url(#gray-f2)" />
+    <path d="M 585.53 20 A 34.82 34.82 0 0 1 619.69 48.03 L 641.59 158.16 L 548.40 220.43 L 500 148 Z" fill="url(#gray-f3)" />
+    <path d="M 641.59 158.16 L 663.46 268.09 A 112.08 112.08 0 0 1 548.40 220.43 Z" fill="url(#gray-f4)" />
+  </g>
+
+  
+  <g id="frente-magenta" transform="rotate(270 500 500)">
+    <path d="M 451.60 220.43 L 358.41 158.16 L 380.31 48.03 A 34.82 34.82 0 0 1 414.47 20 L 500 148 Z" fill="url(#magenta-f1)" />
+    <path d="M 414.47 20 L 585.53 20 L 500 148 Z" fill="url(#magenta-f2)" />
+    <path d="M 585.53 20 A 34.82 34.82 0 0 1 619.69 48.03 L 641.59 158.16 L 548.40 220.43 L 500 148 Z" fill="url(#magenta-f3)" />
+    <path d="M 641.59 158.16 L 663.46 268.09 A 112.08 112.08 0 0 1 548.40 220.43 Z" fill="url(#magenta-f4)" />
+  </g>
+
+  
+  <g id="frente-azul" transform="rotate(315 500 500)">
+    <path d="M 451.60 220.43 L 358.41 158.16 L 380.31 48.03 A 34.82 34.82 0 0 1 414.47 20 L 500 148 Z" fill="url(#blue-f1)" />
+    <path d="M 414.47 20 L 585.53 20 L 500 148 Z" fill="url(#blue-f2)" />
+    <path d="M 585.53 20 A 34.82 34.82 0 0 1 619.69 48.03 L 641.59 158.16 L 548.40 220.43 L 500 148 Z" fill="url(#blue-f3)" />
+    <path d="M 641.59 158.16 L 663.46 268.09 A 112.08 112.08 0 0 1 548.40 220.43 Z" fill="url(#blue-f4)" />
+  </g>
+</svg>

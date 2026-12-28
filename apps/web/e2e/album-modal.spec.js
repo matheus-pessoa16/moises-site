@@ -21,8 +21,8 @@ test('@T9 AlbumModal carousel has next/prev controls for multi-item albums', asy
   const slides = modal.locator('[role="group"][aria-roledescription="slide"]')
   const count = await slides.count()
   if (count > 1) {
-    await expect(modal.locator('button:has-text("Previous slide")')).toBeVisible()
-    await expect(modal.locator('button:has-text("Next slide")')).toBeVisible()
+    await expect(modal.getByRole('button', { name: 'Foto anterior' })).toBeVisible()
+    await expect(modal.getByRole('button', { name: 'Próxima foto' })).toBeVisible()
   }
 })
 

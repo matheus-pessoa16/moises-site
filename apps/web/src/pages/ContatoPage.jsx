@@ -1,129 +1,49 @@
-import React from 'react';
-import { Helmet } from 'react-helmet';
-import { motion } from 'framer-motion';
-import { Phone, Mail, MapPin, Clock } from 'lucide-react';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
-import ContactForm from '@/components/ContactForm.jsx';
-import PageHero from '@/components/PageHero.jsx';
+import React, { useState } from 'react'
+import { Helmet } from 'react-helmet'
+import { useSearchParams } from 'react-router-dom'
+import { WhatsAppLink } from '@/components/WhatsAppLink'
+import Moldura from '@/components/site/Moldura'
+import Pedido from '@/components/prototipo/secoes/Pedido'
+import { FRENTES } from '@/components/prototipo/secoes/conteudo'
+import { INSTAGRAM_URL } from '@/config/site'
+import { albums } from '@/data/albums'
 
-function ContatoPage() {
-  const contactInfo = [
-    {
-      icon: Phone,
-      title: 'Telefone',
-      content: '(84) 92176-8017',
-      link: 'tel:+5584921768017',
-      color: '--primary'
-    }, 
-    {
-      icon: Mail,
-      title: 'E-mail',
-      content: 'moises.nunes.cvisual@outlook.com',
-      link: 'mailto:moises.nunes.cvisual@outlook.com',
-      color: '--secondary'
-    }, 
-    {
-      icon: MapPin,
-      title: 'Endereço',
-      content: 'Pau dos Ferros, RN',
-      link: null,
-      color: '--primary'
-    }, 
-    {
-      icon: Clock,
-      title: 'Horário',
-      content: 'Seg - Sex: 07:30 às 17:30 | Sáb: 08:00 às 12:00',
-      link: null,
-      color: '--accent'
-    }
-  ];
-  
+const PORTA = albums.find((a) => a.id === 'frotas').media[1]
+
+export default function ContatoPage() {
+  const [busca] = useSearchParams()
+  const servico = busca.get('servico')
+  const [escolhida, setEscolhida] = useState(FRENTES.some((f) => f.id === servico) ? servico : '')
+
   return (
-    <>
+    <Moldura>
       <Helmet>
-        <title>Contato - Moisés Nunes Comunicação Visual</title>
-        <meta name="description" content="Entre em contato com a Moisés Nunes Comunicação Visual. Solicite seu orçamento e tire suas dúvidas." />
+        <title>Contato | Moisés Nunes Comunicação Visual</title>
+        <meta name="description" content="Fale com a Moisés Nunes Comunicação Visual, em Pau dos Ferros, RN. WhatsApp (84) 92176-8017, segunda a sexta das 7h30 às 17h30 e sábado das 8h às 12h." />
       </Helmet>
 
-      <div className="min-h-screen flex flex-col">
-        <Header />
+      <section className="co" aria-labelledby="co-titulo">
+        <h1 id="co-titulo">Fale com a gente</h1>
+        <WhatsAppLink message="Olá! Vim pelo site." className="co-numero">
+          <span className="so-leitor">WhatsApp </span><span>(84)</span> <span>92176-8017</span>
+        </WhatsAppLink>
+        <div className="sv-acoes">
+          <WhatsAppLink message="Olá! Vim pelo site." className="pg-botao">Chamar no WhatsApp</WhatsAppLink>
+          <a href="tel:+5584921768017" className="pg-elo">Ligar</a>
+        </div>
+        <dl>
+          <div><dt>E-mail</dt><dd><a href="mailto:moises.nunes.cvisual@outlook.com">moises.nunes.cvisual<wbr />@outlook.com</a></dd></div>
+          <div><dt>Instagram</dt><dd><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">@moisesnunescv</a></dd></div>
+          <div><dt>Horário</dt><dd>Segunda a sexta, 7h30 às 17h30<br />Sábado, 8h às 12h</dd></div>
+        </dl>
+      </section>
 
-        {/* Hero Section */}
-        <PageHero
-          title="Vamos"
-          highlight="conversar?"
-          subtitle="Sua marca precisa de um upgrade visual? Preencha o formulário abaixo e receba um atendimento ágil e especializado."
-        />
+      <Pedido escolhida={escolhida} aoEscolher={setEscolhida} />
 
-        {/* Contact Section */}
-        <section className="py-24 bg-background">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
-              
-              {/* Contact Form */}
-              <motion.div 
-                initial={{ opacity: 0, x: -30 }} 
-                animate={{ opacity: 1, x: 0 }} 
-                transition={{ duration: 0.6 }}
-              >
-                <div className="bg-card rounded-[2rem] p-10 md:p-14 shadow-2xl border border-border/50 relative overflow-hidden">
-                  {/* Subtle top border accent */}
-                  <div className="absolute top-0 left-0 right-0 h-2 gradient-primary-secondary"></div>
-                  
-                  <h2 className="text-3xl font-extrabold mb-8 text-white">Envie seu projeto</h2>
-                  <ContactForm />
-                </div>
-              </motion.div>
-
-              {/* Contact Info */}
-              <motion.div 
-                initial={{ opacity: 0, x: 30 }} 
-                animate={{ opacity: 1, x: 0 }} 
-                transition={{ duration: 0.6 }} 
-                className="space-y-10"
-              >
-                <div>
-                  <h2 className="text-3xl font-extrabold mb-8 text-white">Canais de atendimento</h2>
-                  <div className="grid gap-6">
-                    {contactInfo.map((info, index) => (
-                      <div key={index} className="flex gap-5 items-start p-4 rounded-2xl hover:bg-muted/50 transition-colors duration-300 group" style={{ '--info-color': `var(${info.color})` }}>
-                        <div className="flex-shrink-0">
-                          <div className="w-14 h-14 rounded-2xl bg-[hsl(var(--info-color))]/10 text-[hsl(var(--info-color))] flex items-center justify-center group-hover:bg-[hsl(var(--info-color))] group-hover:text-white transition-colors duration-300 shadow-sm">
-                            <info.icon className="w-7 h-7" />
-                          </div>
-                        </div>
-                        <div className="pt-1">
-                          <h3 className="font-bold text-white mb-1 text-lg">{info.title}</h3>
-                          {info.link ? (
-                            <a href={info.link} className="text-muted-foreground hover:text-[hsl(var(--info-color))] font-medium transition-colors duration-200 text-lg">
-                              {info.content}
-                            </a>
-                          ) : (
-                            <p className="text-muted-foreground font-medium text-lg">{info.content}</p>
-                          )}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Additional Info / CTA */}
-                <div className="bg-card border border-white/10 rounded-3xl p-8 relative overflow-hidden shadow-xl">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-[hsl(var(--secondary))]/20 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
-                  <h3 className="font-bold mb-4 text-white text-2xl">Atendimento Expresso</h3>
-                  <p className="text-white/80 leading-relaxed text-lg">
-                    Valorizamos o seu tempo. Respondemos todas as solicitações rapidamente. Para demandas urgentes, recomendamos o contato telefônico.
-                  </p>
-                </div>
-              </motion.div>
-            </div>
-          </div>
-        </section>
-
-        <Footer />
-      </div>
-    </>
-  );
+      <figure className="co-porta">
+        <img src={PORTA.url} srcSet={PORTA.srcSet} sizes="100vw" width={PORTA.width} height={PORTA.height} alt="Caminhonete adesivada na porta da loja Moisés Nunes" loading="lazy" decoding="async" />
+        <figcaption>A porta da loja, em Pau dos Ferros, RN</figcaption>
+      </figure>
+    </Moldura>
+  )
 }
-export default ContatoPage;

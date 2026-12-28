@@ -1,32 +1,27 @@
 import React from 'react'
-import { motion } from 'framer-motion'
+import { Play } from 'lucide-react'
 
-export default function AlbumCard({ album, onClick, delay = 0 }) {
-  const categoryLabel = album.categoryLabel || album.category
-
+// Uma foto da parede da galeria, inteira, com a legenda embaixo.
+// O botão mora no título e cobre a foto: o clique vale nos dois.
+export default function AlbumCard({ foto, titulo, detalhe, aoAbrir }) {
+  const { url, srcSet, cartaz, width, height, title, type } = foto
+  const video = type === 'google-drive-video'
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.3, delay }}
-      onClick={() => onClick(album)}
-      className="album-card cursor-pointer rounded-xl overflow-hidden bg-card border border-white/10 hover:border-[hsl(var(--secondary))]/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[hsl(var(--secondary))]/10"
-    >
-      <div className="aspect-video overflow-hidden bg-muted flex items-center justify-center">
+    <article className="album-card" style={{ '--r': width / height }}>
+      <div className="gl-quadro">
         <img
-          src={album.cover}
-          alt={album.title}
-          className="w-full h-full object-contain"
-          crossOrigin="anonymous"
-          referrerPolicy="no-referrer"
+          src={video ? cartaz : url} srcSet={srcSet} sizes="(max-width: 767px) 92vw, 34vw"
+          width={width} height={height} alt={titulo === title ? '' : title}
+          className="object-contain" loading="lazy" decoding="async"
         />
+        {video && <span className="gl-tocar"><Play size={28} strokeWidth={1.75} fill="currentColor" aria-hidden="true" /></span>}
       </div>
-      <div className="px-4 py-3">
-        <span className="inline-block text-xs font-medium text-[hsl(var(--secondary))] bg-[hsl(var(--secondary))]/10 rounded-full px-3 py-1 mb-1">
-          {categoryLabel}
-        </span>
-        <h3 className="text-sm font-semibold text-white truncate font-display">{album.title}</h3>
-      </div>
-    </motion.div>
+      <h3>
+        <button type="button" onClick={aoAbrir}>
+          {titulo}
+          {detalhe && <span>{detalhe}</span>}
+        </button>
+      </h3>
+    </article>
   )
 }

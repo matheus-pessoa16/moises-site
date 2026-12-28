@@ -1,0 +1,17 @@
+/* O símbolo em pé nas seções: o mesmo desenho empilhado faz a espessura. */
+.sb { position: absolute; aspect-ratio: 1; perspective: 1100px; pointer-events: none; }
+.sb-plano,
+.sb-roda,
+.sb-camada { position: absolute; inset: 0; transform-style: preserve-3d; }
+.sb-plano { transform: rotateX(16deg) rotateY(-26deg); }
+.sb-camada { transform: translateZ(calc(var(--n) * -0.55cqw)); }
+.sb-lado { filter: brightness(0.42); }
+.sb svg { display: block; width: 100%; height: 100%; }
+.sb [data-braco] { transition: filter 400ms; }
+.sb [data-braco] { filter: brightness(1.12); }
+.sb .sb-apagado { filter: saturate(0.08) brightness(0.68); }
+.sb { container-type: inline-size; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sb [data-braco] { transition: none; }
+}

@@ -1,0 +1,490 @@
+/* As cenas de tela cheia: a cor que se espalha, as festas, a vitrine das peças e a montagem. */
+
+/* ---------- Escolha pela cor ---------- */
+.fr {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: 2.5rem var(--margem) 4.5rem;
+  color: var(--tinta);
+  font-weight: 500;
+  transition: color 300ms;
+}
+.fr-tinta { position: absolute; inset: 0; z-index: -1; background: var(--cor); }
+/* sobre a cor cheia, o símbolo vira sombra e só o braço escolhido fica aceso */
+.fr-simbolo { top: 1.5rem; right: var(--margem); width: clamp(9rem, 13vw, 16rem); }
+.fr .sb-apagado { filter: grayscale(1) brightness(0.42) sepia(1) hue-rotate(185deg) saturate(4); }
+.fr [data-braco]:not(.sb-apagado) { filter: brightness(1.3); }
+
+.fr-cabeca { display: grid; gap: 0.625rem; margin-bottom: 1.5rem; }
+.fr-cabeca h2 { font-size: clamp(1.75rem, 3vw, 3.25rem); }
+
+.fr-cores { display: flex; flex-wrap: wrap; gap: 0.5rem; max-width: calc(100% - clamp(9rem, 13vw, 16rem) - 1rem); }
+.fr-cores button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0 0.75rem;
+  border: 1.5px solid color-mix(in srgb, var(--tinta) 70%, transparent);
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 200ms;
+}
+.fr-cores button::before { content: ''; width: 0.875rem; height: 0.875rem; border: 1.5px solid var(--tinta); border-radius: 50%; background: var(--ponto); }
+.fr-cores button:hover { border-color: var(--tinta); }
+.fr-cores button[aria-selected='true'] { border-color: var(--tinta); background: var(--tinta); color: var(--sobre); }
+
+.fr-painel {
+  display: grid;
+  grid-template-columns: minmax(0, min(24rem, 40%)) minmax(0, 1fr);
+  gap: 0 3rem;
+  align-items: start;
+  margin-top: 1.75rem;
+}
+/* o nome enche a largura, sem nada por cima */
+.ab .fr-nome {
+  grid-column: 1 / -1;
+  font-size: min(11.5vw, 20svh, calc(90vw / (var(--letras) * 0.72)));
+  line-height: 1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+.fr-texto { display: grid; justify-items: start; padding-top: 1.75rem; }
+.fr-texto p { font-size: 1.375rem; line-height: 1.35; text-wrap: balance; }
+.ab .fr-texto ul { display: grid; gap: 0.375rem; margin: 1.125rem 0 1.75rem; }
+.fr-pedir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 1.75rem;
+  border-radius: 10px;
+  background: var(--tinta);
+  color: var(--sobre);
+  font-weight: 600;
+}
+.fr-pedir:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+
+.fr-fotos {
+  --alto: clamp(17rem, 43svh, 34rem);
+  display: flex;
+  align-items: flex-start;
+  justify-self: end;
+  width: min(100%, calc(var(--alto) * var(--soma)));
+  /* a altura é a mesma em todas as abas, para o resto da página não pular */
+  min-height: calc(var(--alto) + 2rem);
+  /* folga para o canto da foto inclinada não encostar no nome */
+  margin-top: 2rem;
+}
+.fr-foto { flex-basis: 0; min-width: 0; rotate: -2.5deg; box-shadow: 0 1.25rem 2.5rem rgb(0 0 0 / 0.32); }
+.fr-foto + .fr-foto { margin-left: -1.5rem; translate: 0 1.75rem; rotate: 2deg; }
+.fr-foto img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+
+/* ---------- As festas ---------- */
+.ab section.ev { scroll-margin-top: 0; }
+.ev { height: 320vh; background: #010824; }
+.ev-palco {
+  --p: 0;
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1.5rem;
+  height: 100svh;
+  padding: calc(88px + 1.5rem) var(--margem) 2rem;
+  overflow: hidden;
+  font-weight: 500;
+}
+.ev-fotos { position: absolute; inset: 0; z-index: -1; }
+.ev-foto { position: absolute; inset: 0; overflow: hidden; background: #010824; }
+.ev-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--corte, 50%) 50%; }
+.ev-em-pe img { left: auto; right: 6vw; width: min(60vw, 84svh); mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); }
+.ev-em-pe .ev-fundo { inset: -8%; width: 116%; height: 116%; filter: blur(48px) brightness(0.6); mask-image: none; }
+/* a festa nova cobre a anterior, com a borda na cor dela */
+.ev-avanca { animation: ev-avanca 900ms cubic-bezier(0.65, 0, 0.2, 1); }
+.ev-volta { animation: ev-volta 900ms cubic-bezier(0.65, 0, 0.2, 1); }
+.ev-avanca::after,
+.ev-volta::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 10px; background: var(--cor); animation: ev-borda 900ms ease-in forwards; }
+.ev-volta::after { inset: 0 0 0 auto; }
+@keyframes ev-avanca { from { transform: translateX(100%); } }
+@keyframes ev-volta { from { transform: translateX(-100%); } }
+@keyframes ev-borda { 80% { opacity: 1; } to { opacity: 0; } }
+/* outra foto da mesma festa: a luz acende */
+.ev-acende { animation: ev-acender 700ms cubic-bezier(0.4, 0, 0.2, 1); }
+@keyframes ev-acender { from { opacity: 0; filter: brightness(0.2); } to { opacity: 1; filter: none; } }
+.ev-fotos::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(1 8 36 / 0.88) 88px, rgb(1 8 36 / 0.76) 12rem, transparent 20rem),
+    linear-gradient(0deg, rgb(1 8 36 / 0.96) 8rem, rgb(1 8 36 / 0.86) 17rem, transparent 32rem);
+}
+.ev-cabeca { display: grid; align-content: start; gap: 0.625rem; }
+.ev-cabeca h2 { font-size: clamp(1.75rem, 3vw, 3.25rem); }
+
+.ev-ficha { align-self: end; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 2rem; }
+.ev-nome { flex: 1 1 24rem; }
+.ab .ev-nome h3 { margin-bottom: 0.75rem; font-size: clamp(2.5rem, min(6.4vw, 12svh), 7.5rem); line-height: 1; letter-spacing: -0.03em; }
+.ev-nome-entra { animation: ev-nome 700ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes ev-nome { from { opacity: 0; transform: translateX(4rem); } }
+.ev-lugar { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; }
+.ev-minis { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ev-minis button { display: block; width: 4.25rem; height: 3.25rem; overflow: hidden; border: 2px solid rgb(255 255 255 / 0.55); border-radius: 6px; cursor: pointer; transition: border-color 200ms; }
+.ev-minis button:hover { border-color: #fff; }
+.ev-minis button[aria-pressed='true'] { border-color: #fff; outline: 2px solid #fff; }
+.ev-minis img { width: 100%; height: 100%; object-fit: cover; }
+.ev-quero {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 1.75rem;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--marinho);
+  font-weight: 600;
+}
+.ev-quero:hover { background: var(--gelo); }
+
+/* o seletor: três prévias, e a linha de cada uma enche conforme a festa passa */
+.ev-festas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.ev-festas button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding-top: 1rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+.ev-festas button::before,
+.ev-festas button::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: rgb(255 255 255 / 0.35); }
+.ev-festas button::after { background: var(--cor); transform: scaleX(0); transform-origin: 0 50%; }
+.ev-festas .ev-vista::after { transform: none; }
+.ev-festas button[aria-pressed='true']::after { transform: scaleX(calc(0.08 + var(--p) * 0.92)); }
+.ev-festas img { width: 6rem; height: 3.75rem; object-fit: cover; border: 2px solid transparent; border-radius: 6px; transition: border-color 200ms; }
+.ev-festas button:hover img,
+.ev-festas button[aria-pressed='true'] img { border-color: #fff; }
+.ev-festas button:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+
+.ev-parada { height: auto; }
+.ev-parada .ev-palco { position: relative; height: auto; min-height: max(100svh, 40rem); }
+.ev-parada .ev-festas button[aria-pressed='true']::after { transform: none; }
+
+/* ---------- A vitrine ---------- */
+.vt { height: 340vh; }
+.vt-palco {
+  --topo: 88px;
+  font-weight: 500;
+  --p: 0.5;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--fundo);
+  color: var(--tinta);
+  transition: background-color 600ms cubic-bezier(0.4, 0, 0.2, 1), color 400ms;
+}
+/* a luz de estúdio atrás da peça; no luminoso, o vermelho do próprio aviso */
+.vt-palco::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(42% 52% at 50% 54%, color-mix(in srgb, var(--luz) 36%, transparent), transparent 72%);
+}
+
+.vt-palavras { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.vt-palavras span {
+  position: absolute;
+  top: 54%;
+  left: 50%;
+  /* cada nome enche a largura da tela */
+  font-family: var(--letra-titulo);
+  font-size: calc(98vw / (var(--letras) * 0.9));
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  opacity: 0;
+  translate: -50% -50%;
+  transition: opacity 500ms, transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.vt-palavras .vt-em-cena { opacity: 0.17; }
+.vt-palavras .vt-saiu { transform: translateX(-30vw); }
+.vt-palavras .vt-vem { transform: translateX(30vw); }
+
+.vt-cabeca { position: absolute; top: calc(var(--topo) + 1.5rem); left: var(--margem); z-index: 2; }
+.vt-cabeca h2 { max-width: 14em; font-size: clamp(1.5rem, 2.6vw, 2.75rem); line-height: 1.05; text-wrap: balance; }
+.ab .vt-cabeca p { max-width: 32ch; margin-top: 0.875rem; }
+
+.vt-pecas { position: absolute; inset: 0; pointer-events: none; }
+.vt-peca {
+  position: absolute;
+  inset: calc(var(--topo) + 4vh) 0 7vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 450ms, transform 750ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.vt-peca img {
+  width: calc(var(--tamanho) * 40vw);
+  height: calc(var(--tamanho) * 70svh);
+  object-fit: contain;
+  rotate: calc((var(--p) - 0.5) * 7deg);
+  scale: calc(0.96 + var(--p) * 0.08);
+  filter: drop-shadow(0 2.5rem 1.75rem rgb(0 0 0 / 0.4));
+}
+.vt-peca.vt-em-cena { opacity: 1; }
+.vt-peca.vt-saiu { transform: translateY(-34vh) rotate(9deg) scale(0.8); }
+.vt-peca.vt-vem { transform: translateY(40vh) rotate(-12deg) scale(0.8); }
+
+.vt-ficha { position: absolute; bottom: 7vh; left: var(--margem); z-index: 2; display: grid; justify-items: start; gap: 0.625rem; max-width: min(24rem, 30vw); }
+.vt-ficha h3 { font-size: clamp(1.75rem, 2.8vw, 3rem); }
+.vt-pedir {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  margin-top: 0.75rem;
+  padding: 0 1.75rem;
+  border-radius: 10px;
+  background: var(--tinta);
+  color: var(--sobre);
+  font-weight: 600;
+}
+.vt-pedir:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+
+.ab .vt-escolha { position: absolute; right: var(--margem); bottom: 7vh; z-index: 2; display: flex; gap: 0.625rem; }
+.vt-escolha button {
+  display: block;
+  overflow: hidden;
+  width: 4.5rem;
+  height: 4.5rem;
+  padding: 0.5rem;
+  border: 2px solid color-mix(in srgb, var(--tinta) 30%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tinta) 8%, transparent);
+  cursor: pointer;
+  transition: border-color 200ms, transform 200ms;
+}
+.vt-escolha button:hover { transform: translateY(-4px); }
+.vt-escolha button[aria-pressed='true'] { border-color: var(--tinta); }
+.vt-escolha img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.ab .vt-palco :focus-visible { outline-color: var(--tinta); }
+
+.vt-parada { height: auto; }
+.vt-parada .vt-palco { position: relative; height: max(100svh, 40rem); }
+
+/* ---------- Do chão à festa ---------- */
+.ab section#montagem { scroll-margin-top: 0; }
+.mt-trilho { height: 420vh; background: #020d3a; }
+.mt-palco { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.ab .mt-quadros { position: absolute; inset: 0; }
+/* isolation: a legenda de cada foto fica dentro dela, e a foto seguinte a cobre */
+.mt-quadro { position: absolute; inset: 0; overflow: hidden; isolation: isolate; background: #020d3a; }
+.mt-quadro img { width: 100%; height: 100%; object-fit: cover; }
+/* sombra neutra em cima e embaixo, para o texto */
+.mt-quadro::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(1 8 36 / 0.85) 88px, rgb(1 8 36 / 0.72) 13rem, transparent 23rem),
+    linear-gradient(0deg, rgb(1 8 36 / 0.94), rgb(1 8 36 / 0.78) 32%, transparent 62%);
+}
+.mt-quadro p {
+  position: absolute;
+  z-index: 1;
+  bottom: 9vh;
+  left: var(--margem);
+  max-width: 16em;
+  font-family: var(--letra-titulo);
+  font-size: clamp(2rem, 4.6vw, 5rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.mt-cabeca { position: absolute; top: calc(88px + 1.5rem); left: var(--margem); z-index: 2; }
+.mt-cabeca h2 { font-size: clamp(1.75rem, 3vw, 3.25rem); }
+.ab .mt-cabeca p { margin-top: 0.625rem; }
+.mt-barra {
+  position: absolute;
+  z-index: 2;
+  right: var(--margem);
+  bottom: 4vh;
+  left: var(--margem);
+  height: 8px;
+  background: linear-gradient(90deg, #00aedd 12.5%, #00b63a 0 25%, #ffc800 0 37.5%, #ff8a1a 0 50%, #ff3b48 0 62.5%, #8b8b8b 0 75%, #da44ca 0 87.5%, #3563e8 0);
+}
+
+.mt-parada { height: auto; }
+.mt-parada .mt-palco { position: static; height: auto; overflow: visible; }
+.mt-parada .mt-cabeca { position: static; padding: 6rem var(--margem) 2rem; }
+.ab .mt-parada .mt-quadros { position: static; display: grid; gap: 4px; }
+.mt-parada .mt-quadro { position: relative; height: min(70vw, 80svh); }
+.mt-parada .mt-quadro p { bottom: 1.5rem; }
+.mt-parada .mt-barra { position: static; margin: 4px 0 0; }
+
+.mt-quem { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; background: var(--marinho); }
+.mt-quem img { width: 100%; height: 100%; min-height: 70vh; object-fit: cover; }
+.mt-quem > div { padding: 4rem var(--margem); }
+.mo-forte {
+  max-width: 15ch;
+  margin-bottom: 1.75rem !important;
+  font-family: var(--letra-titulo);
+  font-size: clamp(1.75rem, 2.8vw, 3.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.mt-quem div p { max-width: 40ch; }
+.mt-quem a { display: inline-block; margin-top: 1.5rem; padding: 0.75rem 0 0.5rem; border-bottom: 2px solid #00bfee; font-weight: 600; }
+.mt-quem a:hover { color: #7fe0fb; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-palco,
+  .vt-palavras span,
+  .vt-peca,
+  .vt-escolha button,
+  .fr,
+  .fr-cores button,
+  .ev-festas img,
+  .ev-minis button { transition: none; }
+  .ev-foto,
+  .ev-nome,
+  .ev-foto::after { animation: none; }
+  .vt-peca img { rotate: none; scale: none; }
+}
+
+@media (max-width: 1399.98px) {
+  .fr-cores { gap: 0.375rem; }
+  .fr-cores button { padding: 0 0.625rem; font-size: 0.9375rem; }
+}
+
+/* onde as oito cores não cabem numa linha, quatro e quatro */
+@media (max-width: 1279.98px) {
+  .fr-cores { max-width: 33rem; gap: 0.5rem; }
+}
+
+/* notebook baixo: o botão de orçamento continua na primeira tela */
+@media (max-height: 779.98px) {
+  .fr { padding-top: 1.5rem; }
+  .fr-cabeca { margin-bottom: 1rem; }
+  .fr-painel { margin-top: 1rem; }
+  .ab .fr-nome { font-size: min(11.5vw, 17svh, calc(90vw / (var(--letras) * 0.72))); }
+  .fr-texto { padding-top: 1.25rem; }
+  .fr-texto p { font-size: 1.25rem; }
+  .ab .fr-texto ul { gap: 0.125rem; margin: 0.75rem 0 1.25rem; }
+}
+
+/* janela quase quadrada: a peça desce para baixo do texto, e a sombra das festas sobe com o nome */
+@media (max-width: 1199.98px), (max-aspect-ratio: 5/4) {
+  /* o pé da peça para acima das miniaturas */
+  .vt-peca { inset: calc(var(--topo) + 9rem) 0 calc(7vh + 5.5rem) 22vw; }
+  .vt-peca img { height: calc(var(--tamanho) * (100svh - var(--topo) - 14.5rem - 7vh)); }
+}
+@media (max-width: 1023.98px) {
+  .ev-fotos::after {
+    background:
+      linear-gradient(180deg, rgb(1 8 36 / 0.88) 88px, rgb(1 8 36 / 0.76) 11rem, transparent 18rem),
+      linear-gradient(0deg, rgb(1 8 36 / 0.96) 14rem, rgb(1 8 36 / 0.84) 23rem, transparent 34rem);
+  }
+}
+
+@media (max-width: 767.98px), (max-aspect-ratio: 9/10) {
+  .fr { padding: 1.75rem var(--margem) 3.5rem; }
+  .fr-simbolo { top: 1.5rem; right: var(--margem); width: min(23vw, 11rem); }
+  .fr-cabeca { min-height: min(23vw, 11rem); align-content: start; margin-bottom: 1.25rem; padding-right: min(26vw, 13rem); }
+  .fr-cabeca h2 { max-width: 6em; font-size: min(8.4vw, 3.75rem); }
+  .fr-cabeca p { font-size: 1rem; line-height: 1.4; }
+  .fr-cores { max-width: none; }
+  .fr-cores button { min-height: 44px; padding: 0 0.875rem; font-size: 0.9375rem; }
+  .fr-painel { grid-template-columns: minmax(0, 1fr); margin-top: 1.5rem; }
+  .ab .fr-nome { font-size: min(16vw, calc(88vw / (var(--letras) * 0.7))); }
+  /* a foto vem antes do texto: é ela que mostra o serviço */
+  .fr-fotos { --alto: min(58vw, 26rem); min-height: 0; order: 1; justify-self: center; margin-top: 1.25rem; }
+  .fr-foto + .fr-foto { margin-left: -0.75rem; translate: 0 1rem; }
+  .fr-texto { order: 2; padding-top: 2.5rem; }
+  .fr-texto p { font-size: 1.25rem; }
+  .fr-pedir { justify-self: stretch; }
+
+  .ev-palco { gap: 1rem; padding: calc(64px + 1.25rem) var(--margem) 1.25rem; }
+  .ev-foto img { height: 70%; }
+  .ev-em-pe img { right: 0; width: 100%; object-position: 50% 30%; mask-image: none; }
+  .ev-em-pe .ev-fundo { display: none; }
+  .ev-fotos::after {
+    background:
+      linear-gradient(180deg, rgb(1 8 36 / 0.9) 64px, rgb(1 8 36 / 0.8) 11.5rem, transparent 18rem),
+      linear-gradient(0deg, #010824 30%, rgb(1 8 36 / 0.88) 24rem, transparent 34rem);
+  }
+  .ev-cabeca h2 { font-size: min(7.4vw, 2.75rem); }
+  .ev-cabeca p,
+  .ev-nome p { font-size: 1rem; line-height: 1.4; }
+  .ev-ficha { gap: 0.875rem; }
+  .ev-nome { flex-basis: 100%; }
+  .ab .ev-nome h3 { margin-bottom: 0.5rem; font-size: min(11vw, 5rem); }
+  .ev-minis { flex-wrap: nowrap; width: 100%; }
+  .ev-minis li { flex: 0 1 4rem; }
+  .ev-minis button { width: 100%; height: 2.75rem; }
+  .ev-quero { justify-content: center; width: 100%; min-height: 48px; }
+  .ev-festas { gap: 0.625rem; }
+  .ev-festas button { flex-direction: column; align-items: flex-start; gap: 0.375rem; padding-top: 0.75rem; font-size: 0.9375rem; }
+  .ev-festas img { width: 100%; height: 3rem; }
+
+  .vt-palco { --topo: 64px; }
+  .vt-cabeca { right: var(--margem); }
+  .vt-cabeca h2 { font-size: min(7.4vw, 2.75rem); }
+  .ab .vt-cabeca p { max-width: none; margin-top: 0.625rem; font-size: 1rem; line-height: 1.4; }
+  /* em pé, o nome fica atrás da cabeça da peça, onde sobra largura */
+  .vt-palavras span { top: 29svh; font-size: calc(112vw / (var(--letras) * 0.9)); }
+  .vt-palavras .vt-em-cena { opacity: 0.24; }
+  .vt-peca { inset: 27svh 0 36svh; }
+  .vt-peca img { width: calc(var(--tamanho) * 86vw); height: calc(var(--tamanho) * 38svh); }
+  .vt-ficha { right: var(--margem); bottom: calc(5vh + 5rem); max-width: none; gap: 0.25rem; }
+  .vt-ficha p { font-size: 1rem; line-height: 1.35; }
+  .vt-pedir { min-height: 48px; margin-top: 0.5rem; }
+  .ab .vt-escolha { right: auto; bottom: 3vh; left: var(--margem); }
+  .vt-escolha button { width: 3.5rem; height: 3.5rem; }
+
+  /* em pé: a foto em cima, a legenda embaixo, no escuro */
+  .mt-quadro img { height: 72%; }
+  .mt-quadro::after {
+    background:
+      linear-gradient(180deg, rgb(1 8 36 / 0.88) 64px, rgb(1 8 36 / 0.76) 11rem, transparent 19rem),
+      linear-gradient(180deg, transparent 50%, #020d3a 72%);
+  }
+  .mt-quadro p { right: var(--margem); bottom: 9vh; font-size: min(8.4vw, 3rem); }
+  .mt-cabeca { top: calc(64px + 1.25rem); right: var(--margem); }
+  .mt-cabeca p { font-size: 1rem; }
+  .mt-parada .mt-quadro { height: 34rem; }
+  .mt-quem { grid-template-columns: 1fr; }
+  .mt-quem img { height: auto; min-height: 0; aspect-ratio: 4 / 3; }
+  .mt-quem > div { padding: 2.5rem var(--margem) 4.5rem; }
+}
+
+/* tela baixa: a foto fica com o espaço que sobraria do texto de apoio */
+@media (max-height: 719.98px) {
+  .ev-festas img { display: none; }
+}
+
+/* celular baixo: a peça encolhe para não passar por cima do texto */
+@media (max-width: 767.98px) and (max-height: 719.98px) {
+  .ev-cabeca p { display: none; }
+  .ev-fotos::after {
+    background:
+      linear-gradient(180deg, rgb(1 8 36 / 0.88) 64px, rgb(1 8 36 / 0.8) 8rem, transparent 11.5rem),
+      linear-gradient(0deg, #010824 17rem, rgb(1 8 36 / 0.8) 19.5rem, transparent 25rem);
+  }
+  .vt-peca { inset: 36svh 0 39svh; }
+  .vt-peca img { height: calc(var(--tamanho) * 27svh); }
+  .vt-palavras span { top: 40svh; }
+}

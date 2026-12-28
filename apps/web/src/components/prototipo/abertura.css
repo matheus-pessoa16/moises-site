@@ -1,0 +1,223 @@
+/* Abertura "Do crachá ao palco". Tudo sob .ab para não vazar para o site atual. */
+
+.ab {
+  --marinho: #01154a;
+  --gelo: #daf5fc;
+  --letra-titulo: 'Special Gothic Expanded One', 'Arial Black', system-ui, sans-serif;
+  --letra-texto: 'Figtree', system-ui, sans-serif;
+  --margem: clamp(2rem, 5vw, 6rem);
+  background: var(--marinho);
+  color: #fff;
+  font-family: var(--letra-texto);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.ab h1,
+.ab h2 {
+  font-family: var(--letra-titulo);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.ab p { margin: 0; }
+
+.ab :focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* a faixa do alto da página em que o topo ainda mostra o menu */
+.ab-marco { position: absolute; top: 0; left: 0; width: 1px; height: 60vh; pointer-events: none; }
+
+/* Topo fixo: marca, pular e orçamento sempre à mão. */
+.ab-topo {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: 88px;
+  padding: 0 var(--margem);
+}
+
+/* Na passagem para o palco o topo cruza partes claras da foto. */
+.ab-topo::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -40%;
+  z-index: -1;
+  background: linear-gradient(rgb(1 8 36 / 0.85), rgb(1 8 36 / 0.6) 55%, transparent);
+  pointer-events: none;
+}
+
+.ab-topo-cheio { background: var(--marinho); }
+.ab-topo-cheio::before { content: none; }
+
+/* no computador o menu do início já leva às seções */
+.ab-pular-celular { display: none; }
+.ab-menu { display: flex; gap: 1.75rem; }
+.ab-menu a { padding: 0.75rem 0; font-size: 1rem; }
+/* menu do celular */
+.ab-gaveta { display: none; }
+.ab-gaveta button { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -0.625rem; cursor: pointer; }
+.ab-gaveta nav { position: absolute; top: 100%; right: 0; left: 0; display: grid; padding: 0.5rem var(--margem) 1.5rem; background: var(--marinho); }
+.ab-gaveta nav[hidden] { display: none; }
+.ab-gaveta nav a { padding: 0.75rem 0; font-family: var(--letra-titulo); font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.02em; }
+.ab-menu a:hover { text-decoration: underline; text-underline-offset: 0.35em; }
+
+.ab-marca {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-right: auto;
+  font-weight: 600;
+}
+
+.ab-pular {
+  padding: 0.75rem 0;
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.ab-pular,
+.ab-botao { white-space: nowrap; }
+
+.ab-botao {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--marinho);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.ab-botao:hover { background: var(--gelo); }
+
+/* A cena: dois canvas transparentes e, na frente, o texto. */
+.ab-trilho { height: 320vh; }
+
+.ab-tela {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: radial-gradient(90% 75% at 62% 42%, #0a2674 0%, #03113f 48%, #010824 100%);
+}
+
+.ab-frente,
+.ab-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ab-frente,
+.ab-canvas { pointer-events: none; }
+
+/* O texto das três cenas mora no mesmo lugar e tem o mesmo desenho. */
+.ab-legenda {
+  position: absolute;
+  top: clamp(112px, 20vh, 220px);
+  left: var(--margem);
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s, visibility 0s 0.2s;
+  isolation: isolate; /* a sombra atrás do texto fica entre ele e a cena */
+}
+.ab-legenda.ab-ativa { visibility: visible; opacity: 1; transition: opacity 0.35s cubic-bezier(0.2, 0, 0, 1); pointer-events: auto; }
+
+.ab h1 span { display: block; white-space: nowrap; }
+.ab h1 { font-size: min(7.2vw, 13vh); }
+.ab-legenda h2 { max-width: 9em; font-size: min(3.6vw, 7vh); line-height: 1.05; text-wrap: balance; }
+.ab .ab-legenda p { max-width: 24ch; color: #dfe6fb; font-size: 1.25rem; line-height: 1.4; text-wrap: balance; }
+.ab .ab-legenda-cracha p { max-width: 30ch; }
+.ab-legenda-palco { text-shadow: 0 0 0.5rem rgb(1 8 36 / 0.7); }
+/* escurece o céu atrás do texto, que os fogos clareiam */
+.ab-legenda-palco::before {
+  content: '';
+  position: absolute;
+  inset: -6rem -9rem -6rem calc(-1 * var(--margem));
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(1 8 36 / 0.92), rgb(1 8 36 / 0.8) 62%, transparent);
+  pointer-events: none;
+}
+
+.ab-acoes { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
+.ab-principal { background: #00aedd; }
+.ab-principal:hover { background: #4fd0f2; }
+.ab-segundo { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgb(201 212 240 / 0.35); }
+.ab-segundo:hover { background: #0a173f; }
+
+/* sobre os fogos, o texto menor vai em branco puro */
+.ab .ab-legenda-palco p { color: #fff; }
+
+/* Versão parada */
+.ab-parada { padding: 8rem var(--margem) 2rem; }
+.ab-parada-abre { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2rem; margin-bottom: 5rem; }
+.ab-parada-fala { display: grid; justify-items: start; gap: 1.25rem; }
+/* em tela baixa o símbolo encolhe, para os botões continuarem à vista */
+.ab-portal { position: relative; justify-self: center; width: min(100%, 34rem, max(14rem, 100vh - 12rem)); aspect-ratio: 1; }
+.ab-portal img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ab-portal-festa { object-fit: cover; object-position: 56% 50%; clip-path: circle(36% at 50% 50%); }
+.ab-parada figure { margin: 0 0 5rem; }
+.ab-parada figure img { width: 100%; height: auto; }
+.ab-parada figcaption { display: grid; justify-items: start; gap: 0.75rem; margin-bottom: 1.5rem; }
+.ab .ab-parada h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); }
+
+/* Sem a cena, o topo passa sobre texto e fotos o tempo todo. Mesma condição de SEM_MOVIMENTO. */
+@media (prefers-reduced-motion: reduce), (max-height: 479px) {
+  .ab-topo { background: var(--marinho); }
+}
+
+/* Mesma condição de RETRATO: celular ou tela em pé. */
+@media (max-width: 767.98px), (max-aspect-ratio: 9/10) {
+  .ab { --margem: 1.25rem; font-size: 1rem; }
+
+  .ab-topo { height: 64px; gap: 1rem; }
+  .ab-marca span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ab-pular { font-size: 0.9375rem; }
+  .ab-menu { display: none; }
+  .ab-gaveta { display: block; }
+  .ab-pular-celular { display: block; }
+  .ab-botao { min-height: 44px; padding: 0 1rem; font-size: 0.9375rem; }
+
+  .ab-trilho { height: 290vh; }
+  .ab-tela { background: radial-gradient(130% 60% at 55% 55%, #0a2674 0%, #03113f 50%, #010824 100%); }
+  .ab-legenda { top: 84px; right: var(--margem); gap: 0.875rem; }
+  .ab h1 { font-size: min(13vw, 9vh); }
+  .ab-legenda h2 { max-width: none; font-size: min(9vw, 6vh); }
+  .ab .ab-legenda p { font-size: 1.0625rem; }
+  .ab-acoes { margin-top: 0.25rem; }
+  .ab-segundo { background: rgb(3 17 63 / 0.85); } /* o cordão passa por trás */
+  /* o palco enche o alto da tela: o texto vai para o pé, sobre uma sombra */
+  .ab-legenda-palco { top: auto; bottom: 1.75rem; text-shadow: 0 0 10px #050b24, 0 0 4px #050b24; }
+  .ab-legenda-palco::before {
+    content: '';
+    position: absolute;
+    inset: -5rem calc(-1 * var(--margem)) -1.75rem;
+    z-index: -1;
+    background: linear-gradient(transparent, rgb(5 6 16 / 0.72) 40%, rgb(5 6 16 / 0.9));
+  }
+
+  .ab-parada { padding: 6rem var(--margem) 1rem; }
+  .ab-parada-abre { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 359.98px) {
+  .ab-topo { gap: 0.625rem; padding: 0 0.625rem; }
+  .ab-pular { font-size: 0.8125rem; }
+  .ab-botao { padding: 0 0.75rem; }
+}

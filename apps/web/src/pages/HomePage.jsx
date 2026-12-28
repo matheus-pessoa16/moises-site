@@ -1,100 +1,99 @@
-import React from 'react';
-import { Helmet } from 'react-helmet';
-import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
-import CampaignBanner from '@/components/CampaignBanner.jsx';
-import CampaignCards from '@/components/CampaignCards.jsx';
-import CtaSection from '@/components/CtaSection.jsx';
-import { WhatsAppButton } from '@/components/WhatsAppLink.jsx';
-function HomePage() {
-  return <>
+import React, { useEffect, useRef, useState } from 'react'
+import { Helmet } from 'react-helmet'
+import { Menu, X } from 'lucide-react'
+import AberturaCena from '@/components/prototipo/AberturaCena'
+import { SIMBOLO } from '@/components/prototipo/pecas'
+import Frentes from '@/components/prototipo/secoes/Frentes'
+import Eventos from '@/components/prototipo/secoes/Eventos'
+import Estante from '@/components/prototipo/secoes/Estante'
+import Montagem from '@/components/prototipo/secoes/Montagem'
+import Pedido from '@/components/prototipo/secoes/Pedido'
+import { irPara } from '@/components/site/irPara'
+import useMedidas from '@/components/site/useMedidas'
+import Rodape from '@/components/prototipo/secoes/Rodape'
+import '@/components/prototipo/abertura.css'
+import '@/components/prototipo/secoes/secoes.css'
+
+const SECOES = [['#depois', 'Serviços'], ['#eventos', 'Eventos'], ['#montagem', 'Quem faz']]
+
+export default function HomePage() {
+  const [escolhida, setEscolhida] = useState('')
+  // O topo muda com o trecho: menu no início e nas seções, "pular" na travessia.
+  const [trecho, setTrecho] = useState('inicio')
+  useEffect(() => {
+    const inicio = document.getElementById('inicio')
+    const depois = document.getElementById('depois')
+    const ver = () => {
+      const linha = window.innerHeight * 0.28
+      setTrecho(depois.getBoundingClientRect().top < linha ? 'depois'
+        : inicio.getBoundingClientRect().bottom > linha ? 'inicio' : 'travessia')
+    }
+    const io = new IntersectionObserver(ver, { rootMargin: '0px 0px -72% 0px' })
+    io.observe(inicio)
+    io.observe(depois)
+    return () => io.disconnect()
+  }, [])
+  const passou = trecho === 'depois'
+
+  const pagina = useRef(null)
+  useMedidas(pagina)
+
+  const [menu, setMenu] = useState(false)
+  const irDoMenu = (ev) => {
+    setMenu(false)
+    irPara(ev)
+  }
+
+  const pedir = (ev, frente) => {
+    setEscolhida(frente)
+    irPara(ev)
+  }
+
+  return (
+    <div ref={pagina} className="ab">
       <Helmet>
-        <title>Moisés Nunes Comunicação Visual</title>
-        <meta name="description" content="Comunicação visual profissional para eventos. LED, impressão rápida, cortes a laser, CNC, fardamentos e brindes personalizados." />
+        <title>Moisés Nunes Comunicação Visual | Do crachá ao palco</title>
+        <meta name="description" content="Fachadas, letreiros, gráfica rápida, brindes, fardamentos, adesivação, 3D e laser e cenografia de eventos em Pau dos Ferros, RN. Peça seu orçamento." />
       </Helmet>
 
-      <div className="min-h-screen flex flex-col">
-        <Header />
-
-        {/* Hero Section */}
-        <section className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden bg-[hsl(var(--navy))]">
-          <div className="absolute inset-0 z-0">
-            <img src="https://horizons-cdn.hostinger.com/8cf04d40-a2cd-4e8d-966c-90768c888606/fachada-moises-DLQmZ.png" alt="Comunicação visual para eventos" className="w-full h-full object-cover" />
-            {/* Legibility gradients — keep the facade visible on the right */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#01154A] via-[#01154A]/75 to-[#01154A]/20"></div>
-            <div className="absolute inset-0 bg-gradient-to-t from-[#01154A] via-[#01154A]/50 to-transparent"></div>
+      <header className={passou ? 'ab-topo ab-topo-cheio' : 'ab-topo'}>
+        <a href="/" className="ab-marca">
+          <img src={SIMBOLO} alt="" width="40" height="40" />
+          <span>Moisés Nunes</span>
+        </a>
+        {trecho !== 'travessia' && (
+          <nav className="ab-menu" aria-label="Seções">
+            {SECOES.map(([href, nome]) => <a key={href} href={href} onClick={irPara}>{nome}</a>)}
+          </nav>
+        )}
+        {!passou && (
+          <a href="#depois" className={trecho === 'inicio' ? 'ab-pular ab-pular-celular' : 'ab-pular'} onClick={irPara}>Pular abertura</a>
+        )}
+        <a href="#pedido" className="ab-botao" onClick={irDoMenu}>Pedir orçamento</a>
+        {/* no celular, o menu aparece quando a abertura acaba */}
+        {passou && (
+          <div className="ab-gaveta" onKeyDown={(ev) => { if (ev.key === 'Escape') { setMenu(false); ev.currentTarget.firstChild.focus() } }}>
+            <button type="button" aria-expanded={menu} aria-controls="ab-gaveta" aria-label={menu ? 'Fechar menu' : 'Abrir menu'} onClick={() => setMenu(!menu)}>
+              {menu ? <X size={24} strokeWidth={1.75} aria-hidden="true" /> : <Menu size={24} strokeWidth={1.75} aria-hidden="true" />}
+            </button>
+            <nav id="ab-gaveta" aria-label="Seções" hidden={!menu}>
+              {SECOES.map(([href, nome]) => <a key={href} href={href} onClick={irDoMenu}>{nome}</a>)}
+            </nav>
           </div>
+        )}
+      </header>
 
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="max-w-4xl">
-              <motion.div initial={{
-              opacity: 0,
-              y: 30
-            }} animate={{
-              opacity: 1,
-              y: 0
-            }} transition={{
-              duration: 0.7
-            }}>
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white mb-6 text-sm font-medium">
-                  <span className="w-2 h-2 rounded-full bg-[hsl(var(--secondary))] animate-pulse"></span>
-                  Especialistas em Comunicação Visual
-                </div>
-                <h1 className="text-4xl md:text-5xl lg:text-7xl font-extrabold text-white mb-6 leading-tight" style={{
-                letterSpacing: '-0.02em'
-              }}>
-                  Há mais de 13 anos <span className="text-gradient-brand">imprimindo a sua história</span>
-                </h1>
-                <p className="text-xl md:text-2xl text-white/80 mb-10 leading-relaxed max-w-2xl font-medium">
-                  Soluções criativas e vibrantes em impressão, LED e personalização para destacar seu evento e negócio.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4">
-                  <WhatsAppButton
-                    message="Olá! Gostaria de solicitar um orçamento para comunicação visual."
-                    size="lg"
-                    className="gradient-primary-secondary h-14 px-8 text-lg shadow-lg hover:shadow-[hsl(var(--primary))/30] transition-all duration-300 active:scale-[0.98]"
-                  >
-                    Solicitar orçamento
-                    <ArrowRight className="ml-2 w-5 h-5" />
-                  </WhatsAppButton>
-                  <Button asChild size="lg" className="h-14 px-8 text-lg bg-white text-[hsl(var(--navy))] hover:bg-white/90 shadow-lg transition-all duration-300 active:scale-[0.98]">
-                    <Link to="/servicos">
-                      Conheça nossos serviços
-                    </Link>
-                  </Button>
-                </div>
-                <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/60 font-medium">
-                  <span>13+ anos de mercado</span>
-                  <span className="w-1 h-1 rounded-full bg-[hsl(var(--secondary))]"></span>
-                  <span>Pau dos Ferros/RN</span>
-                  <span className="w-1 h-1 rounded-full bg-[hsl(var(--secondary))]"></span>
-                  <span>Resposta rápida no WhatsApp</span>
-                </div>
-              </motion.div>
-            </div>
-          </div>
-        </section>
-
-        {/* Campaign Banner */}
-        <CampaignBanner />
-
-        {/* Campaign Cards */}
-        <CampaignCards />
-
-        {/* CTA Section */}
-        <CtaSection
-          title="Pronto para destacar o seu negócio?"
-          subtitle="Transforme o visual da sua marca com a nossa expertise. Solicite um orçamento sem compromisso e veja suas ideias ganharem vida."
-          ctaLabel="Fale conosco agora"
-          ctaMessage="Olá! Gostaria de falar sobre um projeto de comunicação visual."
-        />
-
-        <Footer />
-      </div>
-    </>;
+      <main>
+        {/* marca o topo da página: enquanto está à vista, o menu aparece */}
+        <div id="inicio" className="ab-marco" aria-hidden="true" />
+        <AberturaCena aoIr={irPara} />
+        <Frentes aoPedir={pedir} />
+        <Eventos aoPedir={pedir} />
+        <Estante aoPedir={pedir} />
+        <Montagem />
+        <Pedido escolhida={escolhida} aoEscolher={setEscolhida} />
+      </main>
+      <Rodape />
+    </div>
+  )
 }
-export default HomePage;
