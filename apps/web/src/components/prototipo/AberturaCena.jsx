@@ -24,7 +24,7 @@ function useMedia(consulta) {
 }
 
 // A primeira cena é também a primeira tela do site: leva o título e os botões.
-function Fala({ parada, aoIr }) {
+function Fala({ parada, seguinte, aoIr }) {
   const primeira = parada.id === 'cracha'
   const Titulo = primeira ? 'h1' : 'h2'
   return (
@@ -34,14 +34,14 @@ function Fala({ parada, aoIr }) {
       {primeira && (
         <div className="ab-acoes">
           <WhatsAppLink className="ab-botao ab-principal" message="Olá! Quero pedir um orçamento.">Falar no WhatsApp</WhatsAppLink>
-          <a href="#depois" className="ab-botao ab-segundo" onClick={aoIr}>Ver serviços</a>
+          <a href={`#${seguinte}`} className="ab-botao ab-segundo" onClick={aoIr}>Ver serviços</a>
         </div>
       )}
     </>
   )
 }
 
-function Animada({ retrato, aoFalhar, aoIr }) {
+function Animada({ retrato, seguinte, aoFalhar, aoIr }) {
   const trilho = useRef(null)
   const tela = useRef(null)
   const canvas = useRef(null)
@@ -126,7 +126,7 @@ function Animada({ retrato, aoFalhar, aoIr }) {
               key={p.id} ref={(el) => { if (el) texto.current[p.id] = el }}
               className={`ab-legenda ab-legenda-${p.id}${n === 0 ? ' ab-ativa' : ''}`}
             >
-              <Fala parada={p} aoIr={aoIr} />
+              <Fala parada={p} seguinte={seguinte} aoIr={aoIr} />
             </div>
           ))}
         </div>
@@ -136,12 +136,12 @@ function Animada({ retrato, aoFalhar, aoIr }) {
 }
 
 // Movimento reduzido, tela muito baixa ou sem WebGL: as fotos, paradas, em sequência.
-function Parada({ aoIr }) {
+function Parada({ seguinte, aoIr }) {
   const [cracha, palco] = PARADAS
   return (
     <section className="ab-parada">
       <div className="ab-parada-abre">
-        <div className="ab-parada-fala"><Fala parada={cracha} aoIr={aoIr} /></div>
+        <div className="ab-parada-fala"><Fala parada={cracha} seguinte={seguinte} aoIr={aoIr} /></div>
         {/* o mesmo portal da cena, parado: o palco visto pelo vão do símbolo */}
         <div className="ab-portal">
           <img className="ab-portal-festa" src={arquivo(palco.foto.nome)} alt={palco.alt} />
@@ -149,21 +149,22 @@ function Parada({ aoIr }) {
         </div>
       </div>
       <figure>
-        <figcaption><Fala parada={palco} aoIr={aoIr} /></figcaption>
+        <figcaption><Fala parada={palco} seguinte={seguinte} aoIr={aoIr} /></figcaption>
         <img src={arquivo(palco.foto.nome)} alt="" width={palco.foto.w} height={palco.foto.h} loading="lazy" decoding="async" />
       </figure>
     </section>
   )
 }
 
-export default function AberturaCena({ aoIr }) {
+// `seguinte` é o id da seção para onde o botão "Ver serviços" leva: a campanha, quando há uma, ou os serviços
+export default function AberturaCena({ seguinte, aoIr }) {
   const semMovimento = useMedia(SEM_MOVIMENTO)
   const retrato = useMedia(RETRATO)
   const [falhou, setFalhou] = useState(false)
   const aoFalhar = React.useCallback(() => setFalhou(true), [])
   return (
     semMovimento || falhou
-      ? <Parada aoIr={aoIr} />
-      : <Animada key={retrato ? 'retrato' : 'paisagem'} retrato={retrato} aoFalhar={aoFalhar} aoIr={aoIr} />
+      ? <Parada seguinte={seguinte} aoIr={aoIr} />
+      : <Animada key={retrato ? 'retrato' : 'paisagem'} retrato={retrato} seguinte={seguinte} aoFalhar={aoFalhar} aoIr={aoIr} />
   )
 }

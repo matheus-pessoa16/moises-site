@@ -3,6 +3,8 @@ import { Helmet } from 'react-helmet'
 import { Menu, X } from 'lucide-react'
 import AberturaCena from '@/components/prototipo/AberturaCena'
 import { SIMBOLO } from '@/components/prototipo/pecas'
+import Banner from '@/components/site/Banner'
+import { bannerDoDia } from '@/components/site/bannerDoDia'
 import Frentes from '@/components/prototipo/secoes/Frentes'
 import Eventos from '@/components/prototipo/secoes/Eventos'
 import Estante from '@/components/prototipo/secoes/Estante'
@@ -17,12 +19,15 @@ import '@/components/prototipo/secoes/secoes.css'
 const SECOES = [['#depois', 'Serviços'], ['#eventos', 'Eventos'], ['#montagem', 'Quem faz']]
 
 export default function HomePage() {
+  const [banner, setBanner] = useState(() => bannerDoDia(__PAINEL__.banners))
+  // o que vem logo depois da abertura: a campanha, quando há uma, ou os serviços
+  const seguinte = banner ? 'campanha' : 'depois'
   const [escolhida, setEscolhida] = useState('')
   // O topo muda com o trecho: menu no início e nas seções, "pular" na travessia.
   const [trecho, setTrecho] = useState('inicio')
   useEffect(() => {
     const inicio = document.getElementById('inicio')
-    const depois = document.getElementById('depois')
+    const depois = document.getElementById(seguinte)
     const ver = () => {
       const linha = window.innerHeight * 0.28
       setTrecho(depois.getBoundingClientRect().top < linha ? 'depois'
@@ -32,7 +37,7 @@ export default function HomePage() {
     io.observe(inicio)
     io.observe(depois)
     return () => io.disconnect()
-  }, [])
+  }, [seguinte])
   const passou = trecho === 'depois'
 
   const pagina = useRef(null)
@@ -67,7 +72,7 @@ export default function HomePage() {
           </nav>
         )}
         {!passou && (
-          <a href="#depois" className={trecho === 'inicio' ? 'ab-pular ab-pular-celular' : 'ab-pular'} onClick={irPara}>Pular abertura</a>
+          <a href={`#${seguinte}`} className={trecho === 'inicio' ? 'ab-pular ab-pular-celular' : 'ab-pular'} onClick={irPara}>Pular abertura</a>
         )}
         <a href="#pedido" className="ab-botao" onClick={irDoMenu}>Pedir orçamento</a>
         {/* no celular, o menu aparece quando a abertura acaba */}
@@ -86,7 +91,8 @@ export default function HomePage() {
       <main>
         {/* marca o topo da página: enquanto está à vista, o menu aparece */}
         <div id="inicio" className="ab-marco" aria-hidden="true" />
-        <AberturaCena aoIr={irPara} />
+        <AberturaCena seguinte={seguinte} aoIr={irPara} />
+        {banner && <Banner banner={banner} aoFalhar={() => setBanner(null)} />}
         <Frentes aoPedir={pedir} />
         <Eventos aoPedir={pedir} />
         <Estante aoPedir={pedir} />

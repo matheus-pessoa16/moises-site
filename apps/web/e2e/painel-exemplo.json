@@ -1,0 +1,10 @@
+{
+  "banners": [
+    {
+      "id": "campanha-de-teste", "inicio": "2099-02-10", "fim": "2099-02-12",
+      "descricao": "Campanha de teste", "clique": "whatsapp", "mensagem": "Vi a campanha no site",
+      "computador": { "url": "/arte-de-teste.svg", "largura": 2400, "altura": 900 },
+      "celular": { "url": "/arte-de-teste.svg", "largura": 1080, "altura": 1350 }
+    }
+  ]
+}

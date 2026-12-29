@@ -9,6 +9,8 @@ import sitePagesPlugin from './plugins/vite-plugin-site-pages.js';
 import pocketbaseAuthPlugin from './plugins/vite-plugin-pocketbase-auth.js';
 import sessionJournalPlugin from './plugins/session-journal/vite-plugin-session-journal.js';
 
+import buscarPainel from './tools/buscar-painel.js';
+
 import { readFileSync } from 'node:fs';
 
 const pkg = JSON.parse(readFileSync('./package.json', 'utf-8'));
@@ -360,6 +362,9 @@ logger.error = (msg, options) => {
 }
 
 export default defineConfig({
+	define: {
+		__PAINEL__: JSON.stringify(await buscarPainel()),
+	},
 	optimizeDeps: {
 		include: allDeps,
 	},

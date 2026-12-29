@@ -1,0 +1,6 @@
+/* A faixa da campanha, entre a abertura e "Escolha pela cor". */
+.bn a { display: block; }
+.bn img { display: block; width: 100%; height: auto; }
+/* a arte vai até a borda da tela: o contorno do teclado fica por dentro, visível em claro e escuro */
+.ab .bn a:focus-visible { position: relative; outline: none; }
+.bn a:focus-visible::after { content: ''; position: absolute; inset: 0; border: 4px solid #01154a; box-shadow: inset 0 0 0 4px #fff; pointer-events: none; }

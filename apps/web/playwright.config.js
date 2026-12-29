@@ -22,6 +22,8 @@ export default defineConfig({
   ],
   webServer: {
     command: 'npm run dev',
+    // um banner em 2099, para os testes não dependerem do que está no painel
+    env: { PAINEL_ARQUIVO: 'e2e/painel-exemplo.json' },
     url: 'http://localhost:3000',
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,
