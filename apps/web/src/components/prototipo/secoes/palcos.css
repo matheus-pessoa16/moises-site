@@ -88,7 +88,7 @@
 
 /* ---------- As festas ---------- */
 .ab section.ev { scroll-margin-top: 0; }
-.ev { height: 320vh; background: #010824; }
+.ev { height: calc(80vh + var(--festas) * 80vh); background: #010824; }
 .ev-palco {
   --p: 0;
   position: sticky;
@@ -155,8 +155,8 @@
 }
 .ev-quero:hover { background: var(--gelo); }
 
-/* o seletor: três prévias, e a linha de cada uma enche conforme a festa passa */
-.ev-festas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+/* o seletor: uma prévia por festa, e a linha de cada uma enche conforme a festa passa */
+.ev-festas { display: grid; grid-template-columns: repeat(var(--festas), minmax(0, 1fr)); gap: 1.25rem; }
 .ev-festas button {
   position: relative;
   display: flex;
@@ -185,7 +185,7 @@
 .ev-parada .ev-festas button[aria-pressed='true']::after { transform: none; }
 
 /* ---------- A vitrine ---------- */
-.vt { height: 340vh; }
+.vt { height: calc(100vh + var(--pecas) * 60vh); }
 .vt-palco {
   --topo: 88px;
   font-weight: 500;
@@ -291,7 +291,7 @@
 
 /* ---------- Do chão à festa ---------- */
 .ab section#montagem { scroll-margin-top: 0; }
-.mt-trilho { height: 420vh; background: #020d3a; }
+.mt-trilho { height: calc(100vh + var(--etapas) * 80vh); background: #020d3a; }
 .mt-palco { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .ab .mt-quadros { position: absolute; inset: 0; }
 /* isolation: a legenda de cada foto fica dentro dela, e a foto seguinte a cobre */

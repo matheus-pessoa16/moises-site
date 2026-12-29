@@ -12,12 +12,13 @@ gsap.registerPlugin(ScrollTrigger)
 
 const SETORES = ['Atendimento', 'Gráfica rápida', 'Fardamentos', 'Materiais gráficos', 'Fachadas']
 
-const peca = (nome) => ESTANTE.find((p) => p.nome === nome)
+// as quatro primeiras peças da vitrine, em outra ordem para não repetir o mesmo começo
+const peca = (n) => ESTANTE[n]
 const VALORES = [
-  { titulo: 'Qualidade', texto: 'Material bom e acabamento que aguenta ser visto de perto', peca: peca('Comenda') },
-  { titulo: 'Prazo', texto: 'O que foi combinado fica pronto no dia combinado', peca: peca('Luminoso') },
-  { titulo: 'Novidade', texto: 'Impressão 3D, corte a laser e LED à disposição da sua ideia', peca: peca('Mascote') },
-  { titulo: 'Cuidado', texto: 'Cada peça nasce do pedido de alguém, não de um catálogo', peca: peca('Troféus') },
+  { titulo: 'Qualidade', texto: 'Material bom e acabamento que aguenta ser visto de perto', peca: peca(2) },
+  { titulo: 'Prazo', texto: 'O que foi combinado fica pronto no dia combinado', peca: peca(3) },
+  { titulo: 'Novidade', texto: 'Impressão 3D, corte a laser e LED à disposição da sua ideia', peca: peca(0) },
+  { titulo: 'Cuidado', texto: 'Cada peça nasce do pedido de alguém, não de um catálogo', peca: peca(1) },
 ]
 
 export default function SobrePage() {
@@ -64,8 +65,8 @@ export default function SobrePage() {
 
         <section className="so-equipe" aria-labelledby="so-equipe-titulo">
           <h2 id="so-equipe-titulo">Quem faz também monta</h2>
-          <figure><Foto foto={MONTAGEM[0]} sizes="(max-width: 767px) 100vw, 50vw" /><figcaption>No chão, a arte vira estrutura</figcaption></figure>
-          <figure><Foto foto={MONTAGEM[1]} sizes="(max-width: 767px) 100vw, 50vw" /><figcaption>No alto, cada pedaço no seu lugar</figcaption></figure>
+          <figure><Foto foto={MONTAGEM[0]} sizes="(max-width: 767px) 100vw, 50vw" /><figcaption>{MONTAGEM[0].legenda}</figcaption></figure>
+          <figure><Foto foto={MONTAGEM[1]} sizes="(max-width: 767px) 100vw, 50vw" /><figcaption>{MONTAGEM[1].legenda}</figcaption></figure>
         </section>
 
         <section className="so-valores" aria-labelledby="so-valores-titulo">

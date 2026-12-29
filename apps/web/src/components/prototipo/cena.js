@@ -7,7 +7,7 @@ import {
   TorusGeometry, Vector3, Vector4, WebGLRenderer, ZeroFactor,
 } from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
-import { arquivo } from './pecas'
+import { CENTRO_PALCO, CORDAO, PALCO_ORIGINAL, arquivo } from './pecas'
 import { criarPortal, VAO_PORTAL } from './portal'
 import { criarFundo, PALETA } from './tinta'
 
@@ -17,9 +17,6 @@ const alturaVista = (d) => 2 * d * TAN
 
 // Distância de repouso de cada peça até a câmera. É o que dá a paralaxe.
 const LONGE = { cracha: 1.6, portal: 10, plateia: 22, palco: 30 }
-
-// onde está o palco na foto (de 0 a 1): no vão e, na tela em pé, também no fim
-const CENTRO_PALCO = { u: 0.6, v: 0.58, cheio: 0.56 }
 
 export function estadoInicial() {
   return {
@@ -135,7 +132,7 @@ export function criarCena(canvas, { retrato, canvasTinta }) {
   // cordão: duas fitas de cetim que torcem, do alto da tela até a argola
   const TRECHOS = 28
   const cetim = guardar(new MeshPhysicalMaterial({
-    ...base, color: '#4a0d70', roughness: 0.38, sheen: 0.5, sheenColor: new Color('#b25be6'),
+    ...base, color: CORDAO[0], roughness: 0.38, sheen: 0.5, sheenColor: new Color(CORDAO[1]),
     sheenRoughness: 0.4, side: DoubleSide, envMapIntensity: 0.5,
   }))
   const fitas = [-1, 1].map((lado) => {
@@ -217,7 +214,7 @@ export function criarCena(canvas, { retrato, canvasTinta }) {
     a.set([u - 0.5, v - 0.5, 0], i * 3)
     quatro(b, i)
   })
-  palco.malha.add(faiscas)
+  if (PALCO_ORIGINAL) palco.malha.add(faiscas)
 
   cena.add(palco.malha, plateia.malha, portal.anel, cracha, chave, contra, contraA)
   fitas.forEach((f) => cena.add(f.malha))
@@ -252,7 +249,7 @@ export function criarCena(canvas, { retrato, canvasTinta }) {
     const falhas = await Promise.allSettled([
       // a mesma foto deitada nos dois: em pé ela mostra o palco inteiro pelo vão
       textura(lado > 2100 || retrato ? 'palco-2880' : 'palco-1920').then(receber(palco)),
-      retrato ? null : textura('peca-plateia-1920').then(receber(plateia)),
+      retrato || !PALCO_ORIGINAL ? null : textura('peca-plateia-1920').then(receber(plateia)),
     ])
     falhas.filter((f) => f.status === 'rejected').forEach((f) => console.warn('Abertura: imagem não carregou', f.reason))
   }

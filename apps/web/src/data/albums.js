@@ -1,5 +1,6 @@
-// Os álbuns da galeria. As fotos moram em src/assets/galeria: `nome.webp` (grande) e `nome-p.webp` (parede).
-// Para incluir uma foto: salve os dois arquivos e acrescente uma linha com título, largura, altura e a largura da pequena.
+// Os álbuns da galeria. Eles vêm do painel; os daqui são a reserva, para quando não há nenhum publicado lá.
+import { PAINEL, fotoDoPainel } from './painel'
+
 const ARQUIVOS = import.meta.glob('@/assets/galeria/*.webp', { eager: true, query: '?url&no-inline', import: 'default' })
 const arquivo = (nome) => ARQUIVOS[`/src/assets/galeria/${nome}.webp`]
 
@@ -15,7 +16,7 @@ const foto = (nome, title, width, height, menor) => ({
 })
 
 // `frente` é o id da frente de trabalho em components/prototipo/secoes/conteudo.js
-export const albums = [
+const DAQUI = [
   {
     id: 'finecap-2024',
     frente: 'eventos',
@@ -188,6 +189,26 @@ export const albums = [
     ],
   },
 ]
+
+const doPainel = ({ id, titulo, frente, video, fotos }) => {
+  const imagens = fotos
+    .filter((f, n) => fotos.findIndex((x) => x.url === f.url) === n) // a mesma foto enviada duas vezes
+    .map((f) => {
+      const { src, ...pronta } = fotoDoPainel(f)
+      return { ...pronta, type: 'image', title: f.titulo || titulo, url: src }
+    })
+  const driveFileId = video?.match(/(?:\/d\/|id=)([\w-]+)/)?.[1]
+  const { leve, width, height } = imagens[0]
+  if (driveFileId) imagens.push({ id: `${id}-video`, type: 'google-drive-video', driveFileId, title: `Vídeo: ${titulo}`, cartaz: leve, width, height })
+  return { id, frente, title: titulo, media: imagens }
+}
+export const albums = PAINEL.albuns.length ? PAINEL.albuns.map(doPainel) : DAQUI
+
+// a foto do fim da página Contato
+const porta = DAQUI.find((a) => a.id === 'frotas').media[1]
+export const PORTA = PAINEL.loja?.porta?.url
+  ? fotoDoPainel(PAINEL.loja.porta)
+  : { ...porta, src: porta.url, alt: 'Caminhonete adesivada na porta da loja Moisés Nunes' }
 
 // endereços antigos da galeria, de quando cada álbum era uma categoria
 export const CATEGORIAS_ANTIGAS = {

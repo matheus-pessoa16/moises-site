@@ -6,9 +6,8 @@ import Moldura from '@/components/site/Moldura'
 import Pedido from '@/components/prototipo/secoes/Pedido'
 import { FRENTES } from '@/components/prototipo/secoes/conteudo'
 import { INSTAGRAM_URL } from '@/config/site'
-import { albums } from '@/data/albums'
-
-const PORTA = albums.find((a) => a.id === 'frotas').media[1]
+import { PORTA } from '@/data/albums'
+import Foto from '@/components/prototipo/secoes/Foto'
 
 export default function ContatoPage() {
   const [busca] = useSearchParams()
@@ -41,7 +40,7 @@ export default function ContatoPage() {
       <Pedido escolhida={escolhida} aoEscolher={setEscolhida} />
 
       <figure className="co-porta">
-        <img src={PORTA.url} srcSet={PORTA.srcSet} sizes="100vw" width={PORTA.width} height={PORTA.height} alt="Caminhonete adesivada na porta da loja Moisés Nunes" loading="lazy" decoding="async" />
+        <Foto foto={PORTA} sizes="100vw" />
         <figcaption>A porta da loja, em Pau dos Ferros, RN</figcaption>
       </figure>
     </Moldura>

@@ -63,7 +63,7 @@ export default function Eventos({ aoPedir }) {
   const verInteira = () => abrir({ currentTarget: botaoTela.current }, festa.fotos.map(paraVisor), vista)
 
   return (
-    <section id="eventos" ref={trilho} className={parada ? 'ev ev-parada' : 'ev'} tabIndex={-1} aria-labelledby="ev-titulo">
+    <section id="eventos" ref={trilho} className={parada ? 'ev ev-parada' : 'ev'} style={{ '--festas': TOTAL }} tabIndex={-1} aria-labelledby="ev-titulo">
       <div ref={palco} className="ev-palco" style={{ '--cor': festa.cor }}>
         <div className="ev-fotos" onClick={verInteira}>
           {[antes, foto].filter(Boolean).map((f) => (
@@ -73,7 +73,8 @@ export default function Eventos({ aoPedir }) {
             >
               {/* a foto em pé não enche a tela deitada: a própria imagem, borrada, faz o resto do fundo */}
               {f.height > f.width && <img src={f.mini} alt="" className="ev-fundo" />}
-              <Foto foto={f} sizes={f.height > f.width ? '(max-width: 767px) 100vw, 60vw' : '100vw'} />
+              {/* na tela em pé, a foto deitada passa dos lados: precisa de mais do que a largura da tela */}
+              <Foto foto={f} sizes={f.height > f.width ? '(max-width: 767px) 100vw, 60vw' : '(max-width: 767px) 130vw, 100vw'} />
             </div>
           ))}
         </div>

@@ -1,12 +1,7 @@
 import { defineField, defineType } from 'sanity'
+import { medidas } from './imagem.js'
 
 const br = (data) => data?.split('-').reverse().join('/') ?? ''
-
-// O tamanho vem escrito no próprio identificador da imagem: image-abc-2400x900-jpg
-const medidas = (imagem) => {
-  const m = imagem?.asset?._ref?.match(/-(\d+)x(\d+)-/)
-  return m && { largura: Number(m[1]), altura: Number(m[2]) }
-}
 
 const conferirArte = ({ minimo, de, ate, ideal }) => (imagem) => {
   const m = medidas(imagem)

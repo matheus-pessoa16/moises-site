@@ -14,8 +14,8 @@ import { FRENTES } from '@/components/prototipo/secoes/conteudo'
 gsap.registerPlugin(ScrollTrigger)
 
 const cores = (f) => ({ '--cor': f.cor, '--fundo': f.fundo, '--tinta': f.tinta, '--sobre': f.tinta === '#ffffff' ? '#01154a' : '#ffffff' })
-// na adesivação as duas fotos são deitadas e dividem a coluna
-const fotosDe = (f) => (f.id === 'adesivacao' ? f.fotos : f.fotos.slice(0, 1))
+// quando as duas fotos são deitadas, elas dividem a coluna
+const fotosDe = (f) => (f.fotos.every((x) => x.width / x.height > 1.3) ? f.fotos : f.fotos.slice(0, 1))
 
 // Oito folhas de cor, uma sobre a outra, como num mostruário de tintas.
 export default function ServicosPage() {

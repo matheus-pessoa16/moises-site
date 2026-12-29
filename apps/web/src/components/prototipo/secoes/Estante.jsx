@@ -62,7 +62,7 @@ export default function Estante({ aoPedir }) {
   }
 
   return (
-    <section ref={trilho} className={parada ? 'vt vt-parada' : 'vt'} aria-labelledby="es-titulo">
+    <section ref={trilho} className={parada ? 'vt vt-parada' : 'vt'} style={{ '--pecas': TOTAL }} aria-labelledby="es-titulo">
       <div ref={palco} className="vt-palco" style={{ '--fundo': peca.fundo, '--tinta': peca.tinta, '--sobre': peca.tinta === '#ffffff' ? '#01154a' : '#ffffff', '--luz': peca.luz || '#ffffff' }}>
         <div className="vt-palavras" aria-hidden="true">
           {ESTANTE.map((p, i) => (

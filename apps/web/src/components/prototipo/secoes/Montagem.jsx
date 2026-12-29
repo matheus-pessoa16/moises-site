@@ -4,7 +4,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Foto from './Foto'
 import useParada from './useParada'
-import { LOJA, MONTAGEM } from './conteudo'
+import { LOJA, MONTAGEM, MONTAGEM_TEXTO } from './conteudo'
 import './palcos.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -35,16 +35,16 @@ export default function Montagem() {
 
   return (
     <section id="montagem" className="mt" tabIndex={-1} aria-labelledby="mo-titulo">
-      <div ref={trilho} className={parada ? 'mt-trilho mt-parada' : 'mt-trilho'}>
+      <div ref={trilho} className={parada ? 'mt-trilho mt-parada' : 'mt-trilho'} style={{ '--etapas': MONTAGEM.length }}>
         <div className="mt-palco">
           <div className="mt-cabeca">
             <h2 id="mo-titulo">Do chão à festa</h2>
-            <p>O palco da Finecap 2024, da primeira peça ao primeiro show</p>
+            <p>{MONTAGEM_TEXTO}</p>
           </div>
           <ol className="mt-quadros">
             {MONTAGEM.map((m) => (
               <li key={m.src} className="mt-quadro">
-                <Foto foto={m} sizes="100vw" />
+                <Foto foto={m} sizes="(max-width: 767px) 130vw, 100vw" />
                 <p>{m.legenda}</p>
               </li>
             ))}

@@ -1,4 +1,7 @@
-// Conteúdo das seções depois da abertura. Textos e fotos se trocam aqui.
+// Conteúdo das seções depois da abertura. As fotos vêm do painel; as daqui são a reserva,
+// usada em cada lugar que ainda não tem nada publicado lá.
+import { PAINEL, fotoDoPainel } from '@/data/painel'
+
 const ARQUIVOS = import.meta.glob('@/assets/inicio/*.webp', {
   eager: true,
   // nunca embutir no JavaScript: as miniaturas são pequenas e cairiam dentro dele
@@ -8,7 +11,7 @@ const ARQUIVOS = import.meta.glob('@/assets/inicio/*.webp', {
 const arquivo = (nome) => ARQUIVOS[`/src/assets/inicio/${nome}.webp`]
 
 // larguras exportadas e proporção de cada foto; `naGaleria` é o id da mesma foto em data/albums.js
-export const foto = (nome, larguras, altura, alt, naGaleria) => ({
+const foto = (nome, larguras, altura, alt, naGaleria) => ({
   src: arquivo(`${nome}-${larguras[0]}`),
   srcSet: larguras.map((l) => `${arquivo(`${nome}-${l}`)} ${l}w`).join(', '),
   width: larguras[0],
@@ -20,7 +23,7 @@ export const foto = (nome, larguras, altura, alt, naGaleria) => ({
 
 // As 8 cores do símbolo. `braco` é o braço do desenho e `cor`, a cor dele.
 // `fundo` é essa cor ajustada para o texto em `tinta` passar de 7:1 de contraste.
-export const FRENTES = [
+const FRENTES_DAQUI = [
   {
     id: 'fachadas', braco: 'azul', nome: 'Fachadas', cor: '#3563e8', fundo: '#1f49c6', tinta: '#ffffff',
     frase: 'A primeira coisa que o cliente vê, de dia e de noite',
@@ -95,10 +98,15 @@ export const FRENTES = [
   },
 ]
 
+export const FRENTES = FRENTES_DAQUI.map((f) => {
+  const fotos = PAINEL.frentes.find((x) => x.id === `frente-${f.id}`)?.fotos
+  return fotos?.length === 2 ? { ...f, fotos: fotos.map(fotoDoPainel) } : f
+})
+
 // `mini` é a miniatura usada para trocar a foto do cartão
 const festa = (nome, larguras, altura, alt) => ({ ...foto(nome, larguras, altura, alt), mini: arquivo(`mini-${nome}`) })
 
-export const FESTAS = [
+const FESTAS_DAQUI = [
   {
     id: 'finecap',
     nome: 'Finecap',
@@ -143,20 +151,46 @@ export const FESTAS = [
   },
 ]
 
-export const recorte = (nome, width, height, alt) => ({ src: arquivo(`peca-${nome}`), width, height, alt })
+export const FESTAS = PAINEL.festas?.length
+  ? PAINEL.festas.map((f) => ({
+    ...f,
+    abreEmPe: Math.max(0, f.fotos.findIndex((x) => x.abreNoCelular)),
+    fotos: f.fotos.map((x) => {
+      const pronta = fotoDoPainel(x)
+      return { ...pronta, corte: pronta.foco?.[0] }
+    }),
+  }))
+  : FESTAS_DAQUI
 
-export const ESTANTE = [
+const recorte = (nome, width, height, alt) => ({ src: arquivo(`peca-${nome}`), width, height, alt })
+
+const ESTANTE_DAQUI = [
   { nome: 'Mascote', texto: 'Em impressão 3D, com base', tamanho: 1, fundo: '#f2a900', tinta: '#01154a', ...recorte('mascote', 789, 1014, 'Urubu musculoso de uniforme rubro-negro em impressão 3D') },
   { nome: 'Troféus', texto: 'Rainha da Vila 2024, em acrílico', tamanho: 0.86, fundo: '#3b1670', tinta: '#ffffff', ...recorte('rainha', 856, 825, 'Dois troféus de acrílico Rainha da Vila, um rosa e um amarelo') },
   { nome: 'Comenda', texto: 'Câmara Municipal de Pau dos Ferros, 2026', tamanho: 0.94, fundo: '#0c4a38', tinta: '#ffffff', ...recorte('comenda', 989, 1100, 'Busto dourado sobre base preta com placa') },
   { nome: 'Luminoso', texto: 'Para avisar que o estúdio está gravando', tamanho: 0.62, fundo: '#0a0f24', tinta: '#ffffff', luz: '#ff2a2a', ...recorte('noar', 699, 400, 'Caixa preta com o aviso “No ar” aceso em vermelho') },
 ]
 
-export const LOJA = foto('loja', [1600, 800], 1200, 'Fachada azul da loja Moisés Nunes Comunicação Visual, com o letreiro em relevo aceso')
+const FUNDOS = {
+  amarelo: ['#f2a900', '#01154a'], roxo: ['#3b1670', '#ffffff'], verde: ['#0c4a38', '#ffffff'],
+  azul: ['#1f49c6', '#ffffff'], vinho: ['#7d0f22', '#ffffff'], preto: ['#0a0f24', '#ffffff'],
+}
+export const ESTANTE = PAINEL.pecas?.length
+  ? PAINEL.pecas.map(({ foto: f, fundo, acende, ...p }) => {
+    const [cor, tinta] = FUNDOS[fundo] ?? FUNDOS.amarelo
+    return { ...fotoDoPainel(f), ...p, fundo: cor, tinta, luz: acende ? '#ff2a2a' : undefined }
+  })
+  : ESTANTE_DAQUI
 
-export const MONTAGEM = [
+export const LOJA = PAINEL.loja?.fachada?.url ? fotoDoPainel(PAINEL.loja.fachada) : foto('loja', [1600, 800], 1200, 'Fachada azul da loja Moisés Nunes Comunicação Visual, com o letreiro em relevo aceso')
+
+const MONTAGEM_DAQUI = [
   { legenda: 'No chão, a arte vira estrutura', ...foto('montagem-chao', [1080, 640], 712, 'Equipe de capacete erguendo um painel magenta do chão') },
   { legenda: 'No alto, cada pedaço no seu lugar', ...foto('montagem-altura', [1080, 640], 712, 'Montador com cinto de segurança dentro da estrutura do palco') },
   { legenda: 'De dia, o palco pronto', ...foto('montagem-pronto', [1600, 800], 1200, 'Palco magenta da Finecap 2024 montado na praça vazia') },
   { legenda: 'De noite, é da cidade', ...foto('montagem-festa', [2200, 1100], 1467, 'O mesmo palco à noite, com fogos e a praça lotada') },
 ]
+
+const etapas = PAINEL.montagem?.etapas
+export const MONTAGEM = etapas?.length ? etapas.map((e) => ({ ...fotoDoPainel(e), legenda: e.legenda })) : MONTAGEM_DAQUI
+export const MONTAGEM_TEXTO = PAINEL.montagem?.texto || 'O palco da Finecap 2024, da primeira peça ao primeiro show'
