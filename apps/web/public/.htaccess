@@ -1,19 +1,19 @@
 <IfModule mod_rewrite.c>
 	RewriteEngine On
 	RewriteBase /
+
+	# Um endereço só: www vai para o domínio sem www
+	RewriteCond %{HTTP_HOST} ^www\.moisesnunes\.com\.br$ [NC]
+	RewriteRule ^(.*)$ https://moisesnunes.com.br/$1 [R=301,L]
+
+	# As páginas internas são abertas pelo próprio site
 	RewriteCond %{REQUEST_FILENAME} !-f
 	RewriteCond %{REQUEST_FILENAME} !-d
 	RewriteRule ^ index.html [L]
 </IfModule>
 
 <IfModule mod_headers.c>
-	Header set X-Powered-By "Hostinger Horizons"
-
-	# Cache everything on CDN by default
-	Header set Cache-Control "public, s-maxage=604800, max-age=0"
-
-	# Cache in browser all assets
-	<If "%{REQUEST_URI} =~ m#^/assets/.*$#">
-		Header set Cache-Control "public, max-age=604800"
-	</If>
+	# Sempre conferir se há versão nova: as fotos trocadas no painel aparecem na hora.
+	# O que fica em /assets tem regra própria, na pasta.
+	Header set Cache-Control "no-cache"
 </IfModule>

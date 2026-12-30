@@ -1,0 +1,56 @@
+name: Publicar na Hostinger
+
+# Roda a cada mudança no código e quando o painel do Sanity avisa (workflow_dispatch).
+# Fica desligado até existir a variável HOSTINGER_LIGADA com o valor "sim".
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Um envio por vez; se chegarem vários avisos, só o último espera na fila.
+concurrency:
+  group: publicar-hostinger
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: vars.HOSTINGER_LIGADA == 'sim' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Montar o site com o que está no painel
+        run: npm run build --prefix apps/web
+      - name: Enviar para a Hostinger
+        env:
+          FTP_SERVIDOR: ${{ secrets.FTP_SERVIDOR }}
+          FTP_USUARIO: ${{ secrets.FTP_USUARIO }}
+          FTP_SENHA: ${{ secrets.FTP_SENHA }}
+          FTP_PASTA: ${{ vars.FTP_PASTA }}
+          # O painel da Hostinger só mostra o número do servidor; o certificado é deste nome.
+          FTP_NOME: hstgr.io
+        # Arquivos antigos só saem quando o código muda: quem está com o site aberto
+        # durante uma troca de foto continua navegando.
+        run: python3 apps/web/tools/enviar-hostinger.py ${{ github.event_name == 'push' && '--limpar' || '' }}
+      - name: Conferir se a versão nova está no ar
+        env:
+          SITE: ${{ vars.SITE_URL || 'https://moisesnunes.com.br' }}
+        run: |
+          esperado=$(grep -oE '/assets/index-[^"]+\.js' dist/apps/web/index.html | head -1)
+          test -n "$esperado"
+          for i in $(seq 1 12); do
+            if curl -fsSL -m 20 "$SITE/" | grep -qF "$esperado"; then echo "No ar: $esperado"; exit 0; fi
+            sleep 10
+          done
+          echo "::error::$SITE ainda não mostra a versão nova"
+          exit 1
