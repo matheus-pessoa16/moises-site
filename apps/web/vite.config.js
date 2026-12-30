@@ -382,6 +382,7 @@ export default defineConfig({
 		},
 	},
 	build: {
+		emptyOutDir: true, // a saída fica fora da pasta do app: sem isto, versões antigas se acumulam
 		rollupOptions: {
 			external: [
 				'@babel/parser',
