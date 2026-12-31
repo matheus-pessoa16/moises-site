@@ -1,11 +1,7 @@
-import React, { useState, useRef } from 'react'
+import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Textarea } from '@/components/ui/textarea'
-import { toast } from 'sonner'
-import { Upload, Send } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { WhatsAppLink } from '@/components/WhatsAppLink'
 import {
   N8N_WEBHOOK_URL,
   RESUME_MAX_SIZE_MB,
@@ -13,168 +9,92 @@ import {
   RESUME_ALLOWED_EXTENSIONS,
 } from '@/config/site'
 
+const EMAIL = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i
+const ESPERA_MS = 60000
+
+function validarCurriculo(lista) {
+  const arquivo = lista?.[0]
+  if (!arquivo) return 'Currículo é obrigatório'
+  if (arquivo.size > RESUME_MAX_SIZE_MB * 1024 * 1024) return `O arquivo excede o limite de ${RESUME_MAX_SIZE_MB} MB`
+  // alguns aparelhos não informam o tipo do arquivo; aí vale a extensão
+  const aceito = arquivo.type
+    ? RESUME_ALLOWED_TYPES.includes(arquivo.type)
+    : RESUME_ALLOWED_EXTENSIONS.some((e) => arquivo.name.toLowerCase().endsWith(e))
+  return aceito || `Formato não suportado. Aceitos: ${RESUME_ALLOWED_EXTENSIONS.join(', ')}`
+}
+
+function Campo({ id, rotulo, erro, largo, children }) {
+  return (
+    <div className={largo ? 'pe-largo' : undefined}>
+      <label htmlFor={`careers-${id}`}>{rotulo}</label>
+      {React.cloneElement(children, {
+        id: `careers-${id}`,
+        'aria-invalid': erro ? true : undefined,
+        'aria-describedby': erro ? `careers-${id}-erro` : undefined,
+      })}
+      {erro && <p className="tc-erro" id={`careers-${id}-erro`} data-testid={`error-${id}`}>{erro.message}</p>}
+    </div>
+  )
+}
+
 export default function CareersForm() {
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [fileError, setFileError] = useState('')
-  const fileInputRef = useRef(null)
-  const { register, handleSubmit, formState: { errors }, reset } = useForm()
+  const [resultado, setResultado] = useState('')
+  const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm()
 
-  const validateFile = (file) => {
-    if (!file) return 'Currículo é obrigatório'
-    const maxSizeBytes = RESUME_MAX_SIZE_MB * 1024 * 1024
-    if (file.size > maxSizeBytes) {
-      return `O arquivo excede o limite de ${RESUME_MAX_SIZE_MB} MB`
-    }
-    if (!RESUME_ALLOWED_TYPES.includes(file.type)) {
-      return `Formato não suportado. Aceitos: ${RESUME_ALLOWED_EXTENSIONS.join(', ')}`
-    }
-    return ''
-  }
-
-  const onSubmit = async (data) => {
-    const file = fileInputRef.current?.files?.[0]
-    const error = validateFile(file)
-    if (error) {
-      setFileError(error)
-      return
-    }
-    setFileError('')
-
-    if (isSubmitting) return
-    setIsSubmitting(true)
-
+  const enviar = async (dados) => {
+    setResultado('')
+    const corpo = new FormData()
+    for (const campo of ['name', 'email', 'phone', 'message']) corpo.append(campo, dados[campo].trim())
+    corpo.append('resume', dados.resume[0])
     try {
-      const formData = new FormData()
-      formData.append('name', data.name)
-      formData.append('email', data.email)
-      formData.append('phone', data.phone)
-      formData.append('message', data.message)
-      formData.append('resume', file)
-
-      const response = await fetch(N8N_WEBHOOK_URL, {
-        method: 'POST',
-        body: formData,
-      })
-
-      if (!response.ok) {
-        throw new Error('Submission failed')
-      }
-
-      toast.success('Candidatura enviada com sucesso! Entraremos em contato em breve.')
+      const resposta = await fetch(N8N_WEBHOOK_URL, { method: 'POST', body: corpo, signal: AbortSignal.timeout(ESPERA_MS) })
+      if (!resposta.ok) throw new Error('envio recusado')
       reset()
-      if (fileInputRef.current) fileInputRef.current.value = ''
-    } catch (err) {
-      toast.error('Não foi possível enviar sua candidatura. Tente novamente em instantes.')
-    } finally {
-      setIsSubmitting(false)
+      setResultado('enviado')
+    } catch {
+      setResultado('falhou')
     }
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6" data-testid="careers-form">
-      <div>
-        <Label htmlFor="careers-name" className="text-sm font-semibold mb-2 block text-white">
-          Nome completo
-        </Label>
-        <Input
-          id="careers-name"
-          type="text"
-          placeholder="Seu nome"
-          className="h-12 px-4 text-base text-foreground placeholder:text-muted-foreground"
-          {...register('name', { required: 'Nome é obrigatório' })}
+    <form onSubmit={handleSubmit(enviar)} noValidate className="pe-form tc-form" data-testid="careers-form">
+      <h2 className="pe-largo">Envie sua candidatura</h2>
+      <Campo id="name" rotulo="Nome completo" erro={errors.name} largo>
+        <input type="text" autoComplete="name" {...register('name', { required: 'Nome é obrigatório' })} />
+      </Campo>
+      <Campo id="email" rotulo="E-mail" erro={errors.email}>
+        <input
+          type="email" autoComplete="email"
+          {...register('email', { required: 'E-mail é obrigatório', pattern: { value: EMAIL, message: 'E-mail inválido' } })}
         />
-        {errors.name && (
-          <p className="text-sm text-destructive mt-1 font-medium" data-testid="error-name">{errors.name.message}</p>
+      </Campo>
+      <Campo id="phone" rotulo="Telefone" erro={errors.phone}>
+        <input type="tel" autoComplete="tel" placeholder="(84) 90000-0000" {...register('phone', { required: 'Telefone é obrigatório' })} />
+      </Campo>
+      <Campo id="message" rotulo="Conte sobre você e sua experiência" erro={errors.message} largo>
+        <textarea rows={4} {...register('message', { required: 'Mensagem é obrigatória' })} />
+      </Campo>
+      <Campo id="resume" rotulo={`Currículo em PDF, DOC ou DOCX, até ${RESUME_MAX_SIZE_MB} MB`} erro={errors.resume} largo>
+        <input
+          type="file" accept={RESUME_ALLOWED_EXTENSIONS.join(',')} data-testid="resume-input"
+          {...register('resume', { validate: validarCurriculo })}
+        />
+      </Campo>
+      <div className="pe-largo tc-envio">
+        <button type="submit" className="pg-botao" disabled={isSubmitting} data-testid="submit-careers">
+          {isSubmitting ? 'Enviando' : 'Enviar candidatura'}
+        </button>
+        <p>Veja como cuidamos dos seus dados na <Link to="/privacidade">Política de Privacidade</Link>.</p>
+      </div>
+      <div className="pe-largo tc-resultado" role="status">
+        {resultado === 'enviado' && <p>Candidatura enviada com sucesso. Entraremos em contato em breve.</p>}
+        {resultado === 'falhou' && (
+          <p>
+            Não foi possível enviar sua candidatura. Tente de novo em instantes ou{' '}
+            <WhatsAppLink message="Olá! Quero enviar meu currículo.">mande o currículo pelo WhatsApp</WhatsAppLink>.
+          </p>
         )}
       </div>
-
-      <div>
-        <Label htmlFor="careers-email" className="text-sm font-semibold mb-2 block text-white">
-          E-mail
-        </Label>
-        <Input
-          id="careers-email"
-          type="email"
-          placeholder="seu@email.com"
-          className="h-12 px-4 text-base text-foreground placeholder:text-muted-foreground"
-          {...register('email', {
-            required: 'E-mail é obrigatório',
-            pattern: {
-              value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-              message: 'E-mail inválido',
-            },
-          })}
-        />
-        {errors.email && (
-          <p className="text-sm text-destructive mt-1 font-medium" data-testid="error-email">{errors.email.message}</p>
-        )}
-      </div>
-
-      <div>
-        <Label htmlFor="careers-phone" className="text-sm font-semibold mb-2 block text-white">
-          Telefone
-        </Label>
-        <Input
-          id="careers-phone"
-          type="tel"
-          placeholder="(00) 00000-0000"
-          className="h-12 px-4 text-base text-foreground placeholder:text-muted-foreground"
-          {...register('phone', { required: 'Telefone é obrigatório' })}
-        />
-        {errors.phone && (
-          <p className="text-sm text-destructive mt-1 font-medium" data-testid="error-phone">{errors.phone.message}</p>
-        )}
-      </div>
-
-      <div>
-        <Label htmlFor="careers-message" className="text-sm font-semibold mb-2 block text-white">
-          Mensagem
-        </Label>
-        <Textarea
-          id="careers-message"
-          placeholder="Conte sobre você e sua experiência..."
-          rows={5}
-          className="px-4 py-3 text-base text-foreground placeholder:text-muted-foreground resize-none"
-          {...register('message', { required: 'Mensagem é obrigatória' })}
-        />
-        {errors.message && (
-          <p className="text-sm text-destructive mt-1 font-medium" data-testid="error-message">{errors.message.message}</p>
-        )}
-      </div>
-
-      <div>
-        <Label htmlFor="careers-resume" className="text-sm font-semibold mb-2 block text-white">
-          Currículo (PDF, DOC ou DOCX — até {RESUME_MAX_SIZE_MB} MB)
-        </Label>
-        <Input
-          id="careers-resume"
-          type="file"
-          accept={RESUME_ALLOWED_EXTENSIONS.join(',')}
-          ref={fileInputRef}
-          className="h-12 px-4 py-2 text-foreground file:mr-3 file:py-1.5 file:px-4 file:rounded-md file:border-0 file:bg-primary file:text-primary-foreground file:cursor-pointer"
-          data-testid="resume-input"
-        />
-        {fileError && (
-          <p className="text-sm text-destructive mt-1 font-medium" data-testid="error-resume">{fileError}</p>
-        )}
-      </div>
-
-      <Button
-        type="submit"
-        size="lg"
-        disabled={isSubmitting}
-        className="w-full gradient-primary-secondary transition-all duration-300 active:scale-[0.98] text-base h-12 shadow-md hover:shadow-xl"
-        data-testid="submit-careers"
-      >
-        {isSubmitting ? (
-          'Enviando...'
-        ) : (
-          <>
-            <Send className="w-5 h-5 mr-2" />
-            Enviar candidatura
-          </>
-        )}
-      </Button>
     </form>
   )
 }

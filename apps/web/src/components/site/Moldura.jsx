@@ -8,7 +8,7 @@ import '@/components/prototipo/abertura.css'
 import '@/components/prototipo/secoes/secoes.css'
 import './paginas.css'
 
-// Topo e rodapé comuns a Serviços, Galeria, Sobre e Contato.
+// Topo e rodapé comuns a todas as páginas internas.
 export default function Moldura({ children }) {
   const pagina = useRef(null)
   const { hash, key } = useLocation()

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-const PAGINAS = ['/', '/servicos', '/galeria', '/sobre', '/contato']
+const PAGINAS = ['/', '/servicos', '/galeria', '/sobre', '/contato', '/trabalhe-conosco', '/privacidade', '/termos', '/nao-existe']
 
 // As folhas de Serviços ficam empilhadas: o foco traz para a frente a que estiver coberta.
 async function abrirDaFolha(page, name) {
